@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kochi Carnival 2026 — Live Transit &amp; Command Center</title>
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="Live Fort Kochi dark map, Pappanji countdown, No-Vehicle Zones, Water Metro/Ro-Ro/Metro timings, easiest routes &amp; Emergency SOS.">
+
+  <!-- PWA / Mobile Web App Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kochi Carnival">
+
+  <!-- Open Graph & Social Preview Cards (WhatsApp / Instagram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kochi Carnival 2026">
+  <meta property="og:title" content="Kochi Carnival 2026 — Live Transit &amp; Command Center">
+  <meta property="og:description" content="Live Fort Kochi dark map, Pappanji countdown, No-Vehicle Zones, Water Metro/Ro-Ro/Metro timings, easiest routes &amp; Emergency SOS.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Kochi Carnival 2026 — Live Transit &amp; Command Center">
+  <meta name="twitter:description" content="Live Fort Kochi dark map, Pappanji countdown, No-Vehicle Zones, Water Metro/Ro-Ro/Metro timings, easiest routes &amp; Emergency SOS.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#141414',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#1C1C1C',
+        'on-surface-elevated': '#FFFFFF',
+        'on-surface-muted': '#888888',
+        'outline-variant': '#262626',
+        'accent': '#E5A93C',
+        'on-accent': '#0A0A0A',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'live': '#10B981',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', '"Noto Sans Malayalam"', 'sans-serif'],
+        'title': ['"Inter"', '"Noto Sans Malayalam"', 'sans-serif'],
+        'body': ['"Inter"', '"Noto Sans Malayalam"', 'sans-serif'],
+        'label': ['"Inter"', '"Noto Sans Malayalam"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+
+  <!-- Fonts & Icons (Inter + Noto Sans Malayalam + Material Symbols Outlined) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- Leaflet & Leaflet Routing Machine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" crossorigin="">
+
+  <style>
+    html, body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: none;
+    }
+
+    /* Malayalam typography refinements to keep layout crisp */
+    html.lang-ml body {
+      font-family: "Noto Sans Malayalam", "Inter", sans-serif;
+    }
+    html.lang-ml .text-headline-lg { line-height: 36px; letter-spacing: 0; font-size: 21px; }
+    html.lang-ml .text-headline-md { line-height: 28px; letter-spacing: 0; font-size: 16px; }
+    html.lang-ml .text-title-md { line-height: 23px; letter-spacing: 0; font-size: 14px; }
+    html.lang-ml .text-body-sm { line-height: 20px; }
+    html.lang-ml .text-label-lg { font-size: 12px; line-height: 18px; }
+    html.lang-ml .text-label-sm { font-size: 11px; line-height: 16px; }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] { display: none !important; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle Glassmorphism preserving Stitch Obsidian Palette */
+    .glass-surface {
+      background: rgba(20, 20, 20, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-header {
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.94) 0%, rgba(10, 10, 10, 0.68) 70%, rgba(10, 10, 10, 0) 100%);
+    }
+
+    /* Live Status Dot Pulse */
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .dot-pulse-live {
+      animation: livePulse 2s ease-out infinite;
+    }
+
+    @keyframes emberPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.08); }
+    }
+    .ember-pulse {
+      animation: emberPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes userPulse {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+    .user-location-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #3B82F6;
+      border: 3px solid #FFFFFF;
+      animation: userPulse 2s ease-out infinite;
+    }
+
+    /* Compact EN | മല Language Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 20, 0.88);
+      border: 1px solid #262626;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-shrink: 0;
+    }
+    .lang-toggle button {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      color: #888888;
+      transition: background-color 120ms ease-out, color 120ms ease-out;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .lang-toggle button.is-active {
+      background-color: #E5A93C;
+      color: #0A0A0A;
+    }
+    .lang-toggle button:not(.is-active):hover {
+      color: #FFFFFF;
+    }
+
+    /* Leaflet Dark Theme Overrides (free OSM tiles inverted to sleek dark monochrome) */
+    .leaflet-container {
+      background: #0A0A0A !important;
+      font-family: "Inter", "Noto Sans Malayalam", sans-serif !important;
+    }
+
+    .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) grayscale(35%);
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(10, 10, 10, 0.65) !important;
+      color: #666666 !important;
+      font-size: 9px !important;
+      padding: 1px 6px !important;
+      border-top-left-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+    .leaflet-control-attribution a {
+      color: #888888 !important;
+      text-decoration: none;
+    }
+
+    /* Custom Compact Map Marker Pins (26px mobile-friendly, matte obsidian palette) */
+    .kc-marker-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+    .kc-pin {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: rgba(18, 18, 18, 0.96);
+      border: 1.5px solid #2E2E2E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(10, 10, 10, 0.85);
+      transition: transform 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+      cursor: pointer;
+    }
+    .kc-pin:hover,
+    .kc-pin.is-selected {
+      transform: scale(1.22);
+      z-index: 999;
+      box-shadow: 0 0 0 4px rgba(229, 169, 60, 0.25), 0 6px 16px rgba(0, 0, 0, 0.85);
+    }
+    .kc-pin.cat-events { border-color: #E5A93C; color: #E5A93C; background: rgba(24, 20, 12, 0.96); }
+    .kc-pin.cat-transit { border-color: #10B981; color: #10B981; background: rgba(12, 24, 20, 0.96); }
+    .kc-pin.cat-parking { border-color: #6B9E8A; color: #9FD1BC; background: #1A1A1A; }
+    .kc-pin.cat-restrictions { border-color: #DC2626; color: #EF4444; background: rgba(28, 14, 14, 0.96); }
+    .kc-pin.cat-help { border-color: #D4B483; color: #F5E6CC; background: rgba(26, 22, 18, 0.96); }
+    .kc-pin.is-saved-car {
+      width: 30px;
+      height: 30px;
+      border-color: #10B981;
+      border-width: 2px;
+      color: #6EE7B7;
+      background: rgba(12, 26, 21, 0.98);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Leaflet Routing Machine hidden default box (we render our own sleek route summary pill) */
+    .leaflet-routing-container {
+      display: none !important;
+    }
+
+    /* Custom Dark Tooltip for No-Vehicle Zone */
+    .kc-zone-tooltip {
+      background: rgba(220, 38, 38, 0.9) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      color: #FFFFFF !important;
+      font-family: "Inter", "Noto Sans Malayalam", sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 500 !important;
+      border-radius: 9999px !important;
+      padding: 3px 9px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    }
+    .kc-zone-tooltip::before {
+      display: none !important;
+    }
+
+    /* Route step vertical connector */
+    .route-step-line::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 28px;
+      bottom: -16px;
+      width: 1px;
+      background: #262626;
+    }
+
+    /* Native Select dark arrow styling */
+    select#origin-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23888888' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-position: right 14px center;
+      background-repeat: no-repeat;
+      background-size: 16px 16px;
+      padding-right: 40px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Smooth tab fade */
+    .view-panel {
+      animation: fadeInView 160ms ease-out;
+    }
+    @keyframes fadeInView {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[100dvh] bg-surface text-on-surface flex flex-col relative max-w-md mx-auto overflow-x-hidden shadow-2xl shadow-black/80">
+
+    <!-- ==================== SCREEN 1: LIVE INTERACTIVE MAP ==================== -->
+    <section id="view-map" class="view-panel relative w-full h-[100dvh] flex flex-col overflow-hidden" aria-label="Live Map">
+      <!-- Real Leaflet Map Canvas -->
+      <div id="map" class="absolute inset-0 z-0" aria-label="Interactive dark map of Fort Kochi"></div>
+
+      <!-- Top Floating Header, Language Toggle, Filter Bar & Compact Countdown -->
+      <header class="glass-header relative z-[1001] px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm pointer-events-none">
+        <div class="flex items-center justify-between gap-2 pointer-events-auto">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-live dot-pulse-live shrink-0" aria-hidden="true"></span>
+            <h1 id="map-header-title" class="font-headline text-headline-md text-on-surface truncate" data-i18n="appTitle">Kochi Carnival 2026</h1>
+          </div>
+          <!-- Subtle EN | മല Pill Toggle -->
+          <div class="lang-toggle" role="group" aria-label="Language selector">
+            <button type="button" data-lang="en" class="lang-btn is-active" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ml" class="lang-btn" aria-pressed="false">മല</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills (compact sizing for clean 390px mobile fit) -->
+        <div id="filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto pb-0.5" role="toolbar" aria-label="Map filters">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" data-filter="all" type="button" class="filter-pill px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterAll">All</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" data-filter="events" type="button" class="filter-pill px-2.5 py-1 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterEvents">Events / Pappanji</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" data-filter="transit" type="button" class="filter-pill px-2.5 py-1 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterTransit">Transit</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" data-filter="parking" type="button" class="filter-pill px-2.5 py-1 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterParking">Parking</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" data-filter="restrictions" type="button" class="filter-pill px-2.5 py-1 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterRestrictions">Restrictions</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" data-filter="help" type="button" class="filter-pill px-2.5 py-1 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:text-on-surface font-label text-[11.5px] leading-tight whitespace-nowrap transition-colors duration-state-change">
+            <span data-i18n="filterHelp">Help</span>
+          </button>
+        </div>
+
+        <!-- Sleek Minimal Floating Pappanji Countdown Strip -->
+        <button id="btn-countdown-jump" type="button" class="pointer-events-auto w-full glass-surface border border-accent/35 hover:border-accent/70 rounded-full px-3 py-1.5 flex items-center justify-between gap-2 shadow-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span class="material-symbols-outlined text-[16px] text-accent ember-pulse shrink-0" aria-hidden="true">local_fire_department</span>
+            <span class="font-label text-[11px] text-on-surface-muted truncate" data-i18n="countdownShortLabel">Pappanji Countdown</span>
+          </span>
+          <span id="map-countdown-display" class="font-label text-[12px] font-semibold text-accent tabular-nums tracking-tight shrink-0" aria-live="polite">--d : --h : --m : --s</span>
+        </button>
+      </header>
+
+      <!-- Spacer to push controls & bottom sheet down cleanly -->
+      <div class="flex-1 pointer-events-none"></div>
+
+      <!-- Right Floating Map Controls (Zoom + Recenter + Locate Me) -->
+      <div class="relative z-[1001] px-page-margin pb-gutter-md flex items-end justify-between pointer-events-none">
+        <!-- Active Route Pill (shown only while routing) -->
+        <div id="route-status-pill" hidden class="pointer-events-auto glass-surface border border-accent/60 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-lg max-w-[75%]">
+          <span class="material-symbols-outlined text-body-md text-accent shrink-0" aria-hidden="true">directions</span>
+          <span id="route-status-text" class="font-label text-label-sm text-on-surface tabular-nums truncate">Calculating route…</span>
+          <button id="btn-clear-route" type="button" class="ml-1 text-on-surface-muted hover:text-on-surface flex items-center justify-center" aria-label="Clear route">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="route-status-spacer" class="flex-1"></div>
+
+        <!-- Vertical Control Stack -->
+        <div class="flex flex-col gap-gutter-sm pointer-events-auto">
+          <button id="btn-zoom-in" type="button" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface hover:border-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Zoom in">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </button>
+          <button id="btn-zoom-out" type="button" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface hover:border-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Zoom out">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">remove</span>
+          </button>
+          <button id="btn-recenter" type="button" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface hover:border-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Recenter on Fort Kochi">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home_pin</span>
+          </button>
+          <button id="btn-locate-me" type="button" class="w-10 h-10 rounded-full glass-surface border border-accent/70 text-accent hover:bg-accent hover:text-on-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Locate Me" title="Locate Me (GPS)">
+            <span id="locate-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">my_location</span>
+          </button>
+          <button id="btn-parking-pin" type="button" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface-muted hover:border-live hover:text-live flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Park Here" title="Park Here">
+            <span id="parking-pin-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">local_parking</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Bottom Sheet Card -->
+      <div class="relative z-[1001] px-page-margin pb-[84px] pointer-events-none">
+        <article id="map-sheet-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="pointer-events-auto p-gutter-xl rounded-md glass-surface border border-outline-variant shadow-2xl shadow-black/80 flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span id="sheet-badge" class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-accent/15 text-accent border border-accent/30">Event</span>
+              <span id="sheet-distance" class="font-body text-label-sm text-on-surface-muted tabular-nums truncate">0.2 km from center</span>
+            </div>
+            <h2 id="sheet-title" class="font-title text-title-md text-on-surface mt-1.5 truncate">Parade Ground</h2>
+            <p id="sheet-desc" class="font-body text-body-sm text-on-surface-muted mt-0.5 line-clamp-2">Main Pappanji burning arena &amp; carnival finale.</p>
+          </div>
+          <div class="shrink-0 flex flex-col items-end gap-1.5">
+            <button id="btn-navigate" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-md rounded bg-accent hover:bg-[#f0b74d] text-on-accent font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">navigation</span>
+              <span id="btn-navigate-label" data-i18n="btnNavigate">Navigate</span>
+            </button>
+            <button id="btn-clear-parking" hidden type="button" class="text-[11px] font-medium text-on-surface-muted hover:text-danger transition-colors duration-state-change inline-flex items-center gap-0.5 px-1">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">delete_outline</span>
+              <span data-i18n="btnClearParking">Clear Pin</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: LIVE TRANSIT & TIMINGS ==================== -->
+    <section id="view-transit" hidden class="view-panel flex-1 flex flex-col min-h-[100dvh]" aria-label="Live Transit">
+      <main class="flex-1 px-page-margin pt-section pb-24 flex flex-col gap-gutter-xl">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="transitTitle">Transit</h1>
+            <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="transitSubtitle">Kochi Carnival 2026 · Live schedules</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 mt-1">
+            <div class="glass-surface border border-outline-variant rounded-full px-2.5 py-1 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-live dot-pulse-live" aria-hidden="true"></span>
+              <span id="transit-clock" class="font-label text-label-sm text-on-surface tabular-nums">--:--</span>
+            </div>
+            <div class="lang-toggle" role="group" aria-label="Language selector">
+              <button type="button" data-lang="en" class="lang-btn is-active" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ml" class="lang-btn" aria-pressed="false">മല</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Minimalist 4-Unit Pappanji Countdown Card -->
+        <article id="transit-countdown-card" class="p-gutter-lg rounded-md bg-surface-container border border-accent/35 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-title-md text-accent ember-pulse shrink-0" aria-hidden="true">local_fire_department</span>
+              <span class="font-title text-title-md text-on-surface truncate" data-i18n="countdownCardTitle">Pappanji Burning</span>
+            </div>
+            <span class="font-label text-[11px] text-on-surface-muted tabular-nums shrink-0" data-i18n="countdownTargetNote">Dec 31 · 12:00 AM IST</span>
+          </div>
+
+          <!-- Active Countdown Grid -->
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2">
+            <div class="bg-surface-elevated border border-outline-variant rounded py-2.5 px-1 text-center">
+              <p id="cd-days" class="font-headline text-headline-lg text-accent tabular-nums leading-none">--</p>
+              <p class="font-label text-[10px] uppercase tracking-wider text-on-surface-muted mt-1.5" data-i18n="unitDays">Days</p>
+            </div>
+            <div class="bg-surface-elevated border border-outline-variant rounded py-2.5 px-1 text-center">
+              <p id="cd-hours" class="font-headline text-headline-lg text-accent tabular-nums leading-none">--</p>
+              <p class="font-label text-[10px] uppercase tracking-wider text-on-surface-muted mt-1.5" data-i18n="unitHours">Hours</p>
+            </div>
+            <div class="bg-surface-elevated border border-outline-variant rounded py-2.5 px-1 text-center">
+              <p id="cd-mins" class="font-headline text-headline-lg text-accent tabular-nums leading-none">--</p>
+              <p class="font-label text-[10px] uppercase tracking-wider text-on-surface-muted mt-1.5" data-i18n="unitMins">Min</p>
+            </div>
+            <div class="bg-surface-elevated border border-outline-variant rounded py-2.5 px-1 text-center">
+              <p id="cd-secs" class="font-headline text-headline-lg text-accent tabular-nums leading-none">--</p>
+              <p class="font-label text-[10px] uppercase tracking-wider text-on-surface-muted mt-1.5" data-i18n="unitSecs">Sec</p>
+            </div>
+          </div>
+
+          <!-- Zero State Celebration Banner -->
+          <div id="countdown-done" hidden class="bg-accent/10 border border-accent/40 rounded py-3 px-4 text-center">
+            <p class="font-headline text-headline-md text-accent" data-i18n="happyNewYear">Happy New Year 2027!</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-i18n="happyNewYearSub">Fort Kochi Carnival welcomes 2027</p>
+          </div>
+        </article>
+
+        <section id="transit-cards" class="flex flex-col gap-gutter-md" aria-label="Transit services">
+          <!-- Dynamically populated by Live Transit Engine using new Date() -->
+        </section>
+
+        <!-- NYE Extended Hours & Carnival Advisory Card -->
+        <article id="nye-note-card" class="p-gutter-xl rounded-md bg-surface-container border border-accent/40 flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-accent shrink-0 mt-0.5" aria-hidden="true">celebration</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-title text-title-md text-on-surface" data-i18n="nyeTitle">NYE Extended Hours (Dec 31 – Jan 1)</h2>
+              <span id="nye-active-pill" hidden class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-accent text-on-accent" data-i18n="nyeActive">Active Now</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1 leading-relaxed" data-i18n="nyeBody">
+              Kochi Metro runs until 02:00 AM (last train from Aluva/SN Junction). Water Metro &amp; Ro-Ro operate extended midnight-to-02:00 AM special trips between High Court, Vypeen &amp; Fort Kochi. Special KSRTC feeders run from Vyttila &amp; South until 02:00 AM.
+            </p>
+          </div>
+        </article>
+
+        <!-- Quick Jump to Routes -->
+        <button id="btn-transit-to-routes" type="button" class="w-full p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:border-accent flex items-center justify-between transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-accent shrink-0" aria-hidden="true">alt_route</span>
+            <div class="text-left min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-i18n="transitCtaTitle">Not sure which to take?</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-i18n="transitCtaSub">Open Smart Route Finder</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <!-- Minimal Bilingual Disclaimer Note -->
+        <aside class="px-gutter-lg py-gutter-md rounded border border-[#262626] bg-[#141414] flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[15px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.</p>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ==================== SCREEN 3: EASIEST WAY TO REACH ==================== -->
+    <section id="view-routes" hidden class="view-panel flex-1 flex flex-col min-h-[100dvh]" aria-label="Smart Route Finder">
+      <main class="flex-1 px-page-margin pt-section pb-24 flex flex-col gap-gutter-xl">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="routesTitle">Easiest Way to Reach</h1>
+            <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="routesSubtitle">To Fort Kochi Parade Ground</p>
+          </div>
+          <div class="lang-toggle mt-1" role="group" aria-label="Language selector">
+            <button type="button" data-lang="en" class="lang-btn is-active" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ml" class="lang-btn" aria-pressed="false">മല</button>
+          </div>
+        </header>
+
+        <!-- Minimalist From Dropdown -->
+        <section class="flex flex-col gap-gutter-sm">
+          <label for="origin-select" class="font-label text-label-sm text-on-surface-muted" data-i18n="originLabel">Starting Area</label>
+          <select id="origin-select" class="w-full px-gutter-lg py-gutter-md rounded bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-accent focus:ring-0">
+            <option value="aluva">Aluva / Airport</option>
+            <option value="edappally">Edappally</option>
+            <option value="vyttila">Vyttila Hub</option>
+            <option value="south">Ernakulam South</option>
+            <option value="vypeen">Vypeen</option>
+          </select>
+        </section>
+
+        <!-- Segmented Pill Toggle -->
+        <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Travel mode" class="grid grid-cols-2 p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+            <button role="tab" id="tab-transit" aria-selected="true" aria-controls="panel-route-card" data-mode="transit" tabindex="0" type="button" class="mode-tab py-gutter-sm rounded-full bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+              <span data-i18n="modeTransit">Transit</span>
+            </button>
+            <button role="tab" id="tab-drive" aria-selected="false" aria-controls="panel-route-card" data-mode="drive" tabindex="-1" type="button" class="mode-tab py-gutter-sm rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span data-i18n="modeDrive">Drive</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Step-by-Step Route Card -->
+        <article id="panel-route-card" role="tabpanel" aria-labelledby="tab-transit" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-surface-container border border-outline-variant flex flex-col gap-gutter-xl">
+          <!-- Summary Header -->
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <div class="min-w-0">
+              <p id="route-summary-label" class="font-label text-label-sm text-accent uppercase tracking-wider">Recommended Transit</p>
+              <h2 id="route-summary-title" class="font-title text-title-md text-on-surface mt-0.5">Aluva → Parade Ground</h2>
+            </div>
+            <div class="text-right shrink-0">
+              <p id="route-summary-time" class="font-headline text-headline-md text-on-surface tabular-nums">~50 min</p>
+              <p id="route-summary-meta" class="font-label text-label-sm text-on-surface-muted tabular-nums">₹70 est.</p>
+            </div>
+          </div>
+
+          <!-- Dynamic Steps List -->
+          <ol id="route-steps-list" class="flex flex-col gap-gutter-xl">
+            <!-- Populated by JS -->
+          </ol>
+
+          <!-- Advisory Note -->
+          <p id="route-tip" class="text-body-sm text-on-surface-muted bg-surface-elevated border border-outline-variant rounded px-gutter-md py-gutter-sm flex items-start gap-2">
+            <span class="material-symbols-outlined text-title-md text-accent shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <span id="route-tip-text"></span>
+          </p>
+
+          <!-- View Route on Live Map Action -->
+          <button id="btn-show-route-on-map" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-accent hover:bg-[#f0b74d] text-on-accent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+            <span data-i18n="btnPreviewRoute">Preview Route on Map</span>
+          </button>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== SCREEN 4: TRAFFIC RESTRICTIONS & EMERGENCY SOS ==================== -->
+    <section id="view-alerts" hidden class="view-panel flex-1 flex flex-col min-h-[100dvh]" aria-label="Traffic Restrictions and Emergency SOS">
+      <main class="flex-1 px-page-margin pt-section pb-24 flex flex-col gap-section">
+        <!-- Traffic Restrictions Timeline -->
+        <section aria-label="Traffic restrictions">
+          <div class="flex items-start justify-between gap-2 mb-gutter-lg">
+            <div class="min-w-0">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="alertsTitle">Traffic Restrictions</h1>
+              <button id="btn-view-zone-map" type="button" class="text-label-sm text-danger hover:underline flex items-center gap-1 mt-1">
+                <span data-i18n="btnViewZone">View No-Vehicle Zone on Map</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              </button>
+            </div>
+            <div class="lang-toggle mt-1" role="group" aria-label="Language selector">
+              <button type="button" data-lang="en" class="lang-btn is-active" aria-pressed="true">EN</button>
+              <button type="button" data-lang="ml" class="lang-btn" aria-pressed="false">മല</button>
+            </div>
+          </div>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-surface-container border border-outline-variant">
+            <ol id="restrictions-list" class="relative border-l border-outline-variant ml-2 flex flex-col gap-gutter-xl">
+              <!-- Populated by JS for clean EN/ML switching -->
+            </ol>
+          </article>
+
+          <!-- Minimal Bilingual Disclaimer Note -->
+          <aside class="mt-gutter-md px-gutter-lg py-gutter-md rounded border border-[#262626] bg-[#141414] flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[15px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.</p>
+          </aside>
+        </section>
+
+        <!-- Emergency 2x2 Grid -->
+        <section aria-label="Emergency contacts">
+          <h2 class="font-headline text-headline-md text-on-surface mb-gutter-lg" data-i18n="sosTitle">Emergency SOS</h2>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+            <a href="tel:112" data-sos-key="police" class="sos-btn h-full p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-danger active:scale-[0.98] flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-danger" aria-hidden="true">local_police</span>
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">call</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">112</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="sosPolice">Police / Emergency</p>
+              </div>
+            </a>
+
+            <a href="tel:108" data-sos-key="ambulance" class="sos-btn h-full p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-danger active:scale-[0.98] flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-danger" aria-hidden="true">medical_services</span>
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">call</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">108</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="sosAmbulance">Ambulance</p>
+              </div>
+            </a>
+
+            <a href="tel:101" data-sos-key="fire" class="sos-btn h-full p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-danger active:scale-[0.98] flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-danger" aria-hidden="true">local_fire_department</span>
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">call</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">101</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="sosFire">Fire &amp; Rescue</p>
+              </div>
+            </a>
+
+            <a href="tel:1091" data-sos-key="helpline" class="sos-btn h-full p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-danger active:scale-[0.98] flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-danger" aria-hidden="true">support_agent</span>
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">call</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">1091</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs" data-i18n="sosHelpline">Women's Helpline</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Share Actions (WhatsApp + Copy Link) -->
+        <section class="flex flex-col gap-gutter-sm">
+          <a id="btn-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded bg-surface-container border border-outline-variant text-on-surface hover:border-live hover:text-live font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-live" aria-hidden="true">chat</span>
+            <span data-i18n="btnWhatsapp">Share on WhatsApp</span>
+          </a>
+
+          <button id="btn-copy-link" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-surface-container border border-outline-variant text-on-surface-muted hover:text-on-surface hover:border-accent font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+            <span data-i18n="btnCopyLink">Copy / Share App Link</span>
+          </button>
+        </section>
+      </main>
+    </section>
+
+    <!-- ==================== SOLID OBSIDIAN BOTTOM NAVIGATION BAR ==================== -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-[1100] max-w-md mx-auto bg-surface/95 backdrop-blur-md border-t border-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4">
+      <button type="button" data-nav-target="map" aria-current="page" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-accent transition-colors duration-state-change">
+        <span class="nav-icon material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-i18n="navMap">Map</span>
+      </button>
+      <button type="button" data-nav-target="transit" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="nav-icon material-symbols-outlined text-headline-md" aria-hidden="true">directions_boat</span>
+        <span class="font-label text-label-sm" data-i18n="navTransit">Transit</span>
+      </button>
+      <button type="button" data-nav-target="routes" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="nav-icon material-symbols-outlined text-headline-md" aria-hidden="true">alt_route</span>
+        <span class="font-label text-label-sm" data-i18n="navRoutes">Routes</span>
+      </button>
+      <button type="button" data-nav-target="alerts" class="nav-tab flex flex-col items-center gap-gutter-xs py-gutter-xs text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="nav-icon material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+        <span class="font-label text-label-sm" data-i18n="navAlerts">Alerts</span>
+      </button>
+    </nav>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toast" hidden role="status" aria-live="polite" class="fixed top-24 left-1/2 -translate-x-1/2 z-[1200] max-w-[90vw] sm:max-w-sm px-4 py-2.5 rounded-full glass-surface border border-outline-variant text-on-surface text-label-sm shadow-2xl pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+      <span id="toast-icon" class="material-symbols-outlined text-title-md text-accent shrink-0" aria-hidden="true">info</span>
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- Leaflet & Routing Machine JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js" crossorigin=""></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. CONSTANTS, I18N DICTIONARY & HARDCODED COORDINATES
+         ============================================================ */
+      const FORT_KOCHI_CENTER = [9.9658, 76.2421];
+      const PAPPANJI_TARGET_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+      const LANG_STORAGE_KEY = 'kc2026_lang';
+
+      let currentLang = 'en';
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved === 'en' || saved === 'ml') currentLang = saved;
+      } catch (e) { /* localStorage unavailable */ }
+
+      const UI_TEXT = {
+        en: {
+          pageTitle: 'Kochi Carnival 2026 — Live Transit & Command Center',
+          appTitle: 'Kochi Carnival 2026',
+          navMap: 'Map',
+          navTransit: 'Transit',
+          navRoutes: 'Routes',
+          navAlerts: 'Alerts',
+          filterAll: 'All',
+          filterEvents: 'Events / Pappanji',
+          filterTransit: 'Transit',
+          filterParking: 'Parking',
+          filterRestrictions: 'Restrictions',
+          filterHelp: 'Help',
+          btnNavigate: 'Navigate',
+          zoneTooltip: 'No-Vehicle Zone · 4 PM+',
+          countdownShortLabel: 'Pappanji Countdown',
+          countdownCardTitle: 'Pappanji Burning',
+          countdownTargetNote: 'Dec 31 · 12:00 AM IST',
+          unitDays: 'Days',
+          unitHours: 'Hours',
+          unitMins: 'Min',
+          unitSecs: 'Sec',
+          shortUnits: { d: 'd', h: 'h', m: 'm', s: 's' },
+          happyNewYear: 'Happy New Year 2027!',
+          happyNewYearSub: 'Fort Kochi Carnival welcomes 2027',
+          transitTitle: 'Transit',
+          transitSubtitle: 'Kochi Carnival 2026 · Live schedules',
+          nyeTitle: 'NYE Extended Hours (Dec 31 – Jan 1)',
+          nyeActive: 'Active Now',
+          nyeBody: 'Kochi Metro runs until 02:00 AM (last train from Aluva/SN Junction). Water Metro & Ro-Ro operate extended midnight-to-02:00 AM special trips between High Court, Vypeen & Fort Kochi. Special KSRTC feeders run from Vyttila & South until 02:00 AM.',
+          transitCtaTitle: 'Not sure which to take?',
+          transitCtaSub: 'Open Smart Route Finder',
+          statusLive: 'Live',
+          statusClosing: 'Closing',
+          statusOpens: 'Opens',
+          extNye: 'NYE Ext.',
+          extCarnival: 'Carnival Ext.',
+          routesTitle: 'Easiest Way to Reach',
+          routesSubtitle: 'To Fort Kochi Parade Ground',
+          originLabel: 'Starting Area',
+          modeTransit: 'Transit',
+          modeDrive: 'Drive',
+          recTransit: 'Recommended Transit',
+          recDrive: 'Driving Advisory',
+          btnPreviewRoute: 'Preview Route on Map',
+          paradeDest: 'Parade Ground',
+          alertsTitle: 'Traffic Restrictions',
+          btnViewZone: 'View No-Vehicle Zone on Map',
+          sosTitle: 'Emergency SOS',
+          sosPolice: 'Police / Emergency',
+          sosAmbulance: 'Ambulance',
+          sosFire: 'Fire & Rescue',
+          sosHelpline: "Women's Helpline",
+          btnWhatsapp: 'Share on WhatsApp',
+          btnCopyLink: 'Copy / Share App Link',
+          distCentral: 'Central Fort Kochi',
+          distFromYou: 'from you',
+          distFromCenter: 'from center',
+          calculatingRoute: 'Calculating route…',
+          directOffline: 'direct (offline est.)',
+          directLabel: 'direct',
+          toastCentered: 'Centered on Fort Kochi',
+          toastFallbackRoute: 'Routing from {name}. Tap GPS for live origin.',
+          toastGpsUnsupported: 'Geolocation not supported on this device.',
+          toastGpsAcquiring: 'Acquiring GPS signal…',
+          toastGpsFound: 'Location found!',
+          toastGpsDenied: 'Location permission denied. Enable GPS to route from you.',
+          toastGpsFailed: 'Could not determine GPS location.',
+          toastOsrmBusy: 'Live road router busy — showing direct path.',
+          toastDialing: 'Dialing {name}…',
+          toastCopied: 'Link copied to clipboard!',
+          toastShareFallback: 'Use Share on WhatsApp to send this guide.',
+          toastPappanjiJump: 'Parade Ground · Pappanji Arena',
+          shareMessage: 'Kochi Carnival 2026 — Live Transit & Command Center\n\nLive Fort Kochi map, Pappanji countdown, No-Vehicle Zones, Water Metro/Ro-Ro/Metro timings, easiest routes & Emergency SOS.\n',
+          shareTitle: 'Kochi Carnival 2026 — Live Transit & Command Center',
+          shareShort: 'Live map, transit timings, routes & SOS for Fort Kochi Carnival 2026.',
+          yourLocation: 'Your location',
+          highCourtFallback: 'High Court',
+          southFallback: 'Ernakulam South',
+          langSwitched: 'English selected',
+          roadLabel: 'road',
+          parkHere: 'Park Here',
+          findMyCar: 'Find My Car',
+          savedCarBadge: 'My Car',
+          savedCarTitle: 'My Parked Car',
+          savedCarDesc: 'Saved at {time} via GPS.',
+          navToMyCar: 'Route to Car',
+          btnClearParking: 'Clear Pin',
+          toastCarSaved: 'Parking location saved!',
+          toastCarCleared: 'Saved parking pin cleared.',
+          toastCarFound: 'Showing your parked car.',
+          toastCarNeedGps: 'Allow GPS access to save your parking spot.',
+          disclaimerNote: 'Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.'
+        },
+        ml: {
+          pageTitle: 'കൊച്ചി കാർണിവൽ 2026 — ലൈവ് യാത്ര & കമാൻഡ് സെന്റർ',
+          appTitle: 'കൊച്ചി കാർണിവൽ 2026',
+          navMap: 'മാപ്പ്',
+          navTransit: 'യാത്ര',
+          navRoutes: 'വഴികൾ',
+          navAlerts: 'മുന്നറിയിപ്പ്',
+          filterAll: 'എല്ലാം',
+          filterEvents: 'പരിപാടികൾ',
+          filterTransit: 'യാത്ര',
+          filterParking: 'പാർക്കിംഗ്',
+          filterRestrictions: 'നിയന്ത്രണം',
+          filterHelp: 'സഹായം',
+          btnNavigate: 'വഴി',
+          zoneTooltip: 'വാഹന നിരോധിത മേഖല · 4 PM+',
+          countdownShortLabel: 'പാപ്പാഞ്ഞി കൗണ്ട്ഡൗൺ',
+          countdownCardTitle: 'പാപ്പാഞ്ഞി കത്തിക്കൽ',
+          countdownTargetNote: 'ഡിസം 31 · അർദ്ധരാത്രി 12:00',
+          unitDays: 'ദിവസം',
+          unitHours: 'മണിക്കൂർ',
+          unitMins: 'മിനിറ്റ്',
+          unitSecs: 'സെക്കൻഡ്',
+          shortUnits: { d: 'ദി', h: 'മ', m: 'മി', s: 'സെ' },
+          happyNewYear: 'പുതുവത്സരാശംസകൾ 2027!',
+          happyNewYearSub: 'ഫോർട്ട് കൊച്ചി കാർണിവൽ 2027-നെ വരവേൽക്കുന്നു',
+          transitTitle: 'യാത്രാ സമയങ്ങൾ',
+          transitSubtitle: 'കൊച്ചി കാർണിവൽ 2026 · ലൈവ് വിവരങ്ങൾ',
+          nyeTitle: 'പുതുവത്സര അധിക സമയം (ഡിസം 31 – ജനു 1)',
+          nyeActive: 'സജീവം',
+          nyeBody: 'കൊച്ചി മെട്രോ പുലർച്ചെ 02:00 വരെ സർവീസ് നടത്തും (ആലുവ / എസ്.എൻ ജംഗ്ഷൻ). വാട്ടർ മെട്രോയും റോ-റോ ഫെറിയും ഹൈക്കോടതി, വൈപ്പിൻ, ഫോർട്ട് കൊച്ചി റൂട്ടുകളിൽ പുലർച്ചെ 02:00 വരെ പ്രത്യേക സർവീസുകൾ നടത്തും. വൈറ്റില, സൗത്ത് എന്നിവിടങ്ങളിൽ നിന്ന് KSRTC ഫീഡർ ബസുകളും ലഭ്യമാണ്.',
+          transitCtaTitle: 'ഏത് വഴി പോകണമെന്ന് സംശയമുണ്ടോ?',
+          transitCtaSub: 'സ്മാർട്ട് റൂട്ട് ഫൈൻഡർ തുറക്കുക',
+          statusLive: 'സജീവം',
+          statusClosing: 'അവസാനിക്കുന്നു',
+          statusOpens: 'തുറക്കുന്നത്',
+          extNye: 'NYE സ്പെഷ്യൽ',
+          extCarnival: 'കാർണിവൽ അധികം',
+          routesTitle: 'എത്താനുള്ള എളുപ്പവഴി',
+          routesSubtitle: 'ഫോർട്ട് കൊച്ചി പരേഡ് ഗ്രൗണ്ടിലേക്ക്',
+          originLabel: 'തുടങ്ങുന്ന സ്ഥലം',
+          modeTransit: 'പൊതുഗതാഗതം',
+          modeDrive: 'ഡ്രൈവ്',
+          recTransit: 'നിർദ്ദേശിക്കുന്ന യാത്ര',
+          recDrive: 'ഡ്രൈവിംഗ് നിർദ്ദേശങ്ങൾ',
+          btnPreviewRoute: 'മാപ്പിൽ വഴി കാണുക',
+          paradeDest: 'പരേഡ് ഗ്രൗണ്ട്',
+          alertsTitle: 'ഗതാഗത നിയന്ത്രണങ്ങൾ',
+          btnViewZone: 'വാഹന നിരോധിത മേഖല മാപ്പിൽ കാണുക',
+          sosTitle: 'അടിയന്തര സഹായം (SOS)',
+          sosPolice: 'പോലീസ് / എമർജൻസി',
+          sosAmbulance: 'ആംബുലൻസ്',
+          sosFire: 'ഫയർ & റെസ്ക്യൂ',
+          sosHelpline: 'വനിതാ ഹെൽപ്പ്‌ലൈൻ',
+          btnWhatsapp: 'വാട്സാപ്പിൽ പങ്കിടുക',
+          btnCopyLink: 'ആപ്പ് ലിങ്ക് പകർത്തുക',
+          distCentral: 'ഫോർട്ട് കൊച്ചി കേന്ദ്രം',
+          distFromYou: 'നിങ്ങളിൽ നിന്ന്',
+          distFromCenter: 'കേന്ദ്രത്തിൽ നിന്ന്',
+          calculatingRoute: 'വഴി കണ്ടെത്തുന്നു…',
+          directOffline: 'നേരെയുള്ള ദൂരം (ഓഫ്‌ലൈൻ)',
+          directLabel: 'നേരെ',
+          toastCentered: 'ഫോർട്ട് കൊച്ചിയിലേക്ക് കേന്ദ്രീകരിച്ചു',
+          toastFallbackRoute: '{name}-ൽ നിന്ന് വഴി കാണിക്കുന്നു. GPS അമർത്തുക.',
+          toastGpsUnsupported: 'ഈ ഫോണിൽ GPS സൗകര്യം ലഭ്യമല്ല.',
+          toastGpsAcquiring: 'GPS സിഗ്നൽ കണ്ടെത്തുന്നു…',
+          toastGpsFound: 'ലൊക്കേഷൻ കണ്ടെത്തി!',
+          toastGpsDenied: 'ലൊക്കേഷൻ അനുമതി നൽകിയിട്ടില്ല. GPS ഓൺ ചെയ്യുക.',
+          toastGpsFailed: 'ലൊക്കേഷൻ കണ്ടെത്താൻ കഴിഞ്ഞില്ല.',
+          toastOsrmBusy: 'റോഡ് റൂട്ടർ തിരക്കിലാണ് — നേരെയുള്ള വഴി കാണിക്കുന്നു.',
+          toastDialing: '{name}-ലേക്ക് വിളിക്കുന്നു…',
+          toastCopied: 'ലിങ്ക് കോപ്പി ചെയ്തു!',
+          toastShareFallback: 'വാട്സാപ്പ് ബട്ടൺ ഉപയോഗിച്ച് പങ്കിടുക.',
+          toastPappanjiJump: 'പരേഡ് ഗ്രൗണ്ട് · പാപ്പാഞ്ഞി വേദി',
+          shareMessage: 'കൊച്ചി കാർണിവൽ 2026 — ലൈവ് യാത്ര & കമാൻഡ് സെന്റർ\n\nഫോർട്ട് കൊച്ചി മാപ്പ്, പാപ്പാഞ്ഞി കൗണ്ട്ഡൗൺ, വാഹന നിരോധിത മേഖല, വാട്ടർ മെട്രോ/റോ-റോ/മെട്രോ സമയങ്ങൾ & അടിയന്തര സഹായം.\n',
+          shareTitle: 'കൊച്ചി കാർണിവൽ 2026 — ലൈവ് യാത്ര & കമാൻഡ് സെന്റർ',
+          shareShort: 'ഫോർട്ട് കൊച്ചി കാർണിവൽ 2026 ലൈവ് മാപ്പ്, യാത്രാ സമയങ്ങൾ, വഴികൾ & SOS.',
+          yourLocation: 'നിങ്ങളുടെ സ്ഥലം',
+          highCourtFallback: 'ഹൈക്കോടതി',
+          southFallback: 'എറണാകുളം സൗത്ത്',
+          langSwitched: 'മലയാളം തിരഞ്ഞെടുത്തു',
+          roadLabel: 'റോഡ്',
+          parkHere: 'ഇവിടെ പാർക്ക് ചെയ്തു',
+          findMyCar: 'കാർ കണ്ടെത്തുക',
+          savedCarBadge: 'എന്റെ കാർ',
+          savedCarTitle: 'എന്റെ പാർക്ക് ചെയ്ത കാർ',
+          savedCarDesc: 'GPS വഴി {time}-ന് സേവ് ചെയ്തു.',
+          navToMyCar: 'കാറിലേക്ക് വഴി',
+          btnClearParking: 'പിൻ നീക്കുക',
+          toastCarSaved: 'പാർക്കിംഗ് സ്ഥലം സേവ് ചെയ്തു!',
+          toastCarCleared: 'പാർക്കിംഗ് പിൻ നീക്കം ചെയ്തു.',
+          toastCarFound: 'നിങ്ങളുടെ പാർക്ക് ചെയ്ത കാർ കാണിക്കുന്നു.',
+          toastCarNeedGps: 'പാർക്കിംഗ് സേവ് ചെയ്യാൻ GPS അനുമതി നൽകുക.',
+          disclaimerNote: 'ശ്രദ്ധിക്കുക: കാണിച്ചിരിക്കുന്ന സമയങ്ങളും ഗതാഗത നിയന്ത്രണങ്ങളും ഏകദേശ കണക്കുകളാണ്. കൊച്ചി പോലീസ്, മെട്രോ, വാട്ടർ മെട്രോ എന്നിവയുടെ തത്സമയ നിർദ്ദേശങ്ങൾക്കനുസരിച്ച് സമയങ്ങളിൽ മാറ്റം വരാം—ദയവായി ടെർമിനലുകളിൽ നിന്ന് ഉറപ്പാക്കുക.'
+        }
+      };
+
+      const CATEGORY_META = {
+        events:       { label: { en: 'Event',       ml: 'പരിപാടി' },     badgeClass: 'bg-accent/15 text-accent border-accent/30' },
+        transit:      { label: { en: 'Transit',     ml: 'യാത്ര' },       badgeClass: 'bg-live/15 text-live border-live/30' },
+        parking:      { label: { en: 'Parking',     ml: 'പാർക്കിംഗ്' }, badgeClass: 'bg-[#6B9E8A]/15 text-[#9FD1BC] border-[#6B9E8A]/35' },
+        restrictions: { label: { en: 'Restriction', ml: 'നിയന്ത്രണം' }, badgeClass: 'bg-danger/15 text-danger border-danger/30' },
+        help:         { label: { en: 'Help',        ml: 'സഹായം' },       badgeClass: 'bg-[#D4B483]/15 text-[#F5E6CC] border-[#D4B483]/35' }
+      };
+
+      const LANDMARKS = [
+        // Events / Pappanji
+        {
+          id: 'parade-ground',
+          title: { en: 'Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ട്' },
+          category: 'events',
+          icon: 'local_fire_department',
+          coords: [9.96520, 76.24049],
+          desc: {
+            en: 'Main Pappanji burning arena (Dec 31 midnight) & Carnival Rally finish.',
+            ml: 'പ്രധാന പാപ്പാഞ്ഞി കത്തിക്കൽ വേദിയും (ഡിസം 31) കാർണിവൽ റാലി സമാപനവും.'
+          }
+        },
+        {
+          id: 'veli-ground',
+          title: { en: 'Veli Ground', ml: 'വെളി ഗ്രൗണ്ട്' },
+          category: 'events',
+          icon: 'celebration',
+          coords: [9.95037, 76.24317],
+          desc: {
+            en: 'Carnival rally starting point & major festival venue.',
+            ml: 'കാർണിവൽ റാലി തുടങ്ങുന്ന പ്രധാന ഉത്സവ വേദി.'
+          }
+        },
+        {
+          id: 'fort-kochi-beach',
+          title: { en: 'Fort Kochi Beach', ml: 'ഫോർട്ട് കൊച്ചി ബീച്ച്' },
+          category: 'events',
+          icon: 'beach_access',
+          coords: [9.96600, 76.23860],
+          desc: {
+            en: 'Shoreline carnival stalls, sunset view & Chinese fishing nets promenade.',
+            ml: 'കാർണിവൽ സ്റ്റാളുകൾ, സൂര്യാസ്തമയ കാഴ്ച & ചീനവല പ്രൊമനേഡ്.'
+          }
+        },
+        {
+          id: 'vasco-square',
+          title: { en: 'Vasco da Gama Square', ml: 'വാസ്കോ ഡ ഗാമ സ്ക്വയർ' },
+          category: 'events',
+          icon: 'location_city',
+          coords: [9.96770, 76.24126],
+          desc: {
+            en: 'Cultural performances & pedestrian promenade near fishing nets.',
+            ml: 'ചീനവലകൾക്ക് സമീപമുള്ള സാംസ്കാരിക പരിപാടികളും നടപ്പാതയും.'
+          }
+        },
+
+        // Transit
+        {
+          id: 'wm-fort-kochi',
+          title: { en: 'Fort Kochi Water Metro', ml: 'ഫോർട്ട് കൊച്ചി വാട്ടർ മെട്രോ' },
+          category: 'transit',
+          icon: 'directions_boat',
+          coords: [9.96834, 76.24314],
+          desc: {
+            en: 'Direct AC electric ferry to High Court (~20 min). Best way to beat traffic.',
+            ml: 'ഹൈക്കോടതിയിലേക്ക് എസി ഇലക്ട്രിക് ബോട്ട് (~20 മിനിറ്റ്). ഗതാഗതക്കുരുക്ക് ഒഴിവാക്കാം.'
+          }
+        },
+        {
+          id: 'wm-high-court',
+          title: { en: 'High Court Water Metro', ml: 'ഹൈക്കോടതി വാട്ടർ മെട്രോ' },
+          category: 'transit',
+          icon: 'directions_boat',
+          coords: [9.98386, 76.27270],
+          desc: {
+            en: 'Mainland ferry hub connecting Marine Drive, Vypeen & Fort Kochi.',
+            ml: 'മറൈൻ ഡ്രൈവ്, വൈപ്പിൻ, ഫോർട്ട് കൊച്ചി എന്നിവയെ ബന്ധിപ്പിക്കുന്ന പ്രധാന ടെർമിനൽ.'
+          }
+        },
+        {
+          id: 'wm-vypeen',
+          title: { en: 'Vypeen Water Metro', ml: 'വൈപ്പിൻ വാട്ടർ മെട്രോ' },
+          category: 'transit',
+          icon: 'directions_boat',
+          coords: [9.97441, 76.24449],
+          desc: {
+            en: 'Quick cross-channel electric boat to Fort Kochi & High Court.',
+            ml: 'ഫോർട്ട് കൊച്ചിയിലേക്കും ഹൈക്കോടതിയിലേക്കും വേഗമേറിയ ഇലക്ട്രിക് ബോട്ട്.'
+          }
+        },
+        {
+          id: 'roro-fort-kochi',
+          title: { en: 'Fort Kochi Ro-Ro Jetty', ml: 'ഫോർട്ട് കൊച്ചി റോ-റോ ജെട്ടി' },
+          category: 'transit',
+          icon: 'sailing',
+          coords: [9.97010, 76.24430],
+          desc: {
+            en: 'Roll-on/Roll-off passenger & vehicle ferry crossing to Vypeen Island.',
+            ml: 'വൈപ്പിനിലേക്ക് യാത്രക്കാരെയും വാഹനങ്ങളെയും കയറ്റുന്ന റോ-റോ ഫെറി.'
+          }
+        },
+        {
+          id: 'roro-vypeen',
+          title: { en: 'Vypeen Ro-Ro Jetty', ml: 'വൈപ്പിൻ റോ-റോ ജെട്ടി' },
+          category: 'transit',
+          icon: 'sailing',
+          coords: [9.97560, 76.24280],
+          desc: {
+            en: 'Vypeen side Ro-Ro terminal (~5 min crossing to Fort Kochi).',
+            ml: 'വൈപ്പിൻ ഭാഗത്തെ റോ-റോ ടെർമിനൽ (~5 മിനിറ്റിൽ ഫോർട്ട് കൊച്ചി).'
+          }
+        },
+        {
+          id: 'bus-stand',
+          title: { en: 'Fort Kochi Bus Stand', ml: 'ഫോർട്ട് കൊച്ചി ബസ് സ്റ്റാൻഡ്' },
+          category: 'transit',
+          icon: 'directions_bus',
+          coords: [9.96830, 76.24545],
+          desc: {
+            en: 'Main KSRTC & city bus terminus near the beach & ferry jetties.',
+            ml: 'ബീച്ചിനും ഫെറി ജെട്ടിക്കും സമീപമുള്ള പ്രധാന KSRTC, സിറ്റി ബസ് ടെർമിനസ്.'
+          }
+        },
+        {
+          id: 'ernakulam-south-metro',
+          title: { en: 'Ernakulam South Metro', ml: 'എറണാകുളം സൗത്ത് മെട്രോ' },
+          category: 'transit',
+          icon: 'subway',
+          coords: [9.96862, 76.28945],
+          desc: {
+            en: 'Nearest major railway & Kochi Metro hub. Take feeder bus or auto to jetty.',
+            ml: 'ഏറ്റവും അടുത്ത പ്രധാന റെയിൽവേ-മെട്രോ ഹബ്. ജെട്ടിയിലേക്ക് ഓട്ടോ/ബസ് ലഭ്യം.'
+          }
+        },
+
+        // Parking
+        {
+          id: 'veli-parking',
+          title: { en: 'Veli Ground Parking', ml: 'വെളി ഗ്രൗണ്ട് പാർക്കിംഗ്' },
+          category: 'parking',
+          icon: 'local_parking',
+          coords: [9.95155, 76.24415],
+          desc: {
+            en: 'Designated festival parking (~15 min walk to Parade Ground).',
+            ml: 'കാർണിവൽ പാർക്കിംഗ് സ്ഥലം (പരേഡ് ഗ്രൗണ്ടിലേക്ക് ~15 മിനിറ്റ് നടക്കാം).'
+          }
+        },
+        {
+          id: 'thoppumpady-parking',
+          title: { en: 'Thoppumpady Parking', ml: 'തോപ്പുംപടി പാർക്കിംഗ്' },
+          category: 'parking',
+          icon: 'local_parking',
+          coords: [9.93528, 76.25917],
+          desc: {
+            en: 'Overflow parking before heavy vehicle checkpost. Connect via shuttle bus.',
+            ml: 'ചെക്ക്പോസ്റ്റിന് മുമ്പുള്ള അധിക പാർക്കിംഗ്. ഷട്ടിൽ ബസിൽ മുന്നോട്ട് പോകാം.'
+          }
+        },
+
+        // Restrictions
+        {
+          id: 'beach-closure',
+          title: { en: 'Beach Road Closure', ml: 'ബീച്ച് റോഡ് ഗതാഗത നിരോധനം' },
+          category: 'restrictions',
+          icon: 'block',
+          coords: [9.96480, 76.23920],
+          desc: {
+            en: 'No-Vehicle Zone from 4:00 PM daily (Calvathy to Veli). Pedestrian only.',
+            ml: 'ദിവസവും വൈകിട്ട് 4:00 മുതൽ വാഹന നിരോധനം (കൽവത്തി – വെളി). കാൽനട മാത്രം.'
+          }
+        },
+        {
+          id: 'thoppumpady-checkpost',
+          title: { en: 'Heavy Vehicle Ban Point', ml: 'ഭാരവാഹന നിരോധന പോയിന്റ്' },
+          category: 'restrictions',
+          icon: 'no_transfer',
+          coords: [9.93690, 76.25780],
+          desc: {
+            en: 'No trucks or private buses allowed past Thoppumpady after 2:00 PM.',
+            ml: 'ഉച്ചയ്ക്ക് 2:00-ന് ശേഷം തോപ്പുംപടി പാലം കടന്ന് ട്രക്കുകൾ/സ്വകാര്യ ബസുകൾ പാടില്ല.'
+          }
+        },
+
+        // Help
+        {
+          id: 'police-station',
+          title: { en: 'Fort Kochi Police Station', ml: 'ഫോർട്ട് കൊച്ചി പോലീസ് സ്റ്റേഷൻ' },
+          category: 'help',
+          icon: 'local_police',
+          coords: [9.96735, 76.24404],
+          desc: {
+            en: '24×7 festival command post & emergency assistance desk. Dial 112.',
+            ml: '24×7 കമാൻഡ് പോസ്റ്റും സഹായ കേന്ദ്രവും. വിളിക്കുക: 112.'
+          }
+        },
+        {
+          id: 'taluk-hospital',
+          title: { en: 'Taluk Hospital Fort Kochi', ml: 'താലൂക്ക് ആശുപത്രി ഫോർട്ട് കൊച്ചി' },
+          category: 'help',
+          icon: 'local_hospital',
+          coords: [9.96614, 76.24505],
+          desc: {
+            en: 'Nearest government emergency medical facility. Ambulance: 108.',
+            ml: 'ഏറ്റവും അടുത്ത സർക്കാർ അടിയന്തര ചികിത്സാ കേന്ദ്രം. ആംബുലൻസ്: 108.'
+          }
+        }
+      ];
+
+      // Translucent red No-Vehicle Zone polygon around Fort Kochi Beach / Parade Ground / Vasco da Gama Square
+      const NO_VEHICLE_ZONE_COORDS = [
+        [9.96845, 76.24005],
+        [9.96795, 76.24265],
+        [9.96520, 76.24280],
+        [9.96315, 76.24120],
+        [9.96285, 76.23850],
+        [9.96550, 76.23795],
+        [9.96790, 76.23870]
+      ];
+
+      const ROUTE_ORIGINS = {
+        aluva: {
+          label: { en: 'Aluva / Airport', ml: 'ആലുവ / എയർപോർട്ട്' },
+          coords: [10.1099, 76.3495],
+          transit: {
+            duration: { en: '~50 min', ml: '~50 മിനിറ്റ്' },
+            cost: { en: '₹70 est.', ml: 'ഏകദേശം ₹70' },
+            tip: {
+              en: 'Aluva → Fort Kochi via Metro + Water Metro skips all Thoppumpady bridge traffic.',
+              ml: 'മെട്രോ + വാട്ടർ മെട്രോ വഴി വന്നാൽ തോപ്പുംപടി പാലത്തിലെ തിരക്ക് പൂർണ്ണമായും ഒഴിവാക്കാം.'
+            },
+            steps: [
+              { icon: 'subway', title: { en: "Kochi Metro to Maharaja's College", ml: 'മഹാരാജാസ് കോളേജിലേക്ക് കൊച്ചി മെട്രോ' }, sub: { en: 'Aluva → Maharaja’s (Blue Line) · 25 min', ml: 'ആലുവ → മഹാരാജാസ് · 25 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk / Auto to High Court Jetty', ml: 'ഹൈക്കോടതി ജെട്ടിയിലേക്ക് ഓട്ടോ/നടത്തം' }, sub: { en: '1.8 km via Marine Drive · 7 min', ml: 'മറൈൻ ഡ്രൈവ് വഴി 1.8 കി.മീ · 7 മിനിറ്റ്' } },
+              { icon: 'directions_boat', title: { en: 'Water Metro to Fort Kochi', ml: 'ഫോർട്ട് കൊച്ചിയിലേക്ക് വാട്ടർ മെട്രോ' }, sub: { en: 'Direct electric ferry · 15 min', ml: 'നേരിട്ടുള്ള ഇലക്ട്രിക് ബോട്ട് · 15 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Via Vasco da Gama Square · 4 min', ml: 'വാസ്കോ ഡ ഗാമ സ്ക്വയർ വഴി · 4 മിനിറ്റ്' } }
+            ]
+          },
+          drive: {
+            duration: { en: '~1 hr 25 min', ml: '~1 മ 25 മിനിറ്റ്' },
+            cost: { en: '42 km · Heavy traffic', ml: '42 കി.മീ · കടുത്ത തിരക്ക്' },
+            tip: {
+              en: 'Parking fills by 5 PM on peak days. Heavy vehicles banned past Thoppumpady after 2 PM.',
+              ml: 'തിരക്കുള്ള ദിവസങ്ങളിൽ വൈകിട്ട് 5-ഓടെ പാർക്കിംഗ് നിറയും. 2 മണിക്ക് ശേഷം ഭാരവാഹനങ്ങൾ പാടില്ല.'
+            },
+            steps: [
+              { icon: 'directions_car', title: { en: 'NH 544 → Edappally → Kundannoor', ml: 'NH 544 → ഇടപ്പള്ളി → കുണ്ടന്നൂർ' }, sub: { en: 'Via Bypass towards Willingdon Island · 55 min', ml: 'ബൈപ്പാസ് വഴി വെല്ലിംഗ്ടൺ ഐലൻഡ് · 55 മിനിറ്റ്' } },
+              { icon: 'directions_car', title: { en: 'Cross Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടക്കുക' }, sub: { en: 'Follow police diversion signage · 18 min', ml: 'പോലീസ് നിർദ്ദേശങ്ങൾ പാലിക്കുക · 18 മിനിറ്റ്' } },
+              { icon: 'local_parking', title: { en: 'Park at Veli Ground / Thoppumpady', ml: 'വെളി / തോപ്പുംപടിയിൽ പാർക്ക് ചെയ്യുക' }, sub: { en: 'Beach Road closed from 4 PM · Designated lots', ml: 'ബീച്ച് റോഡ് 4 PM മുതൽ അടച്ചിടും' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Pedestrian-only approach · 12 min', ml: 'കാൽനട പാത മാത്രം · 12 മിനിറ്റ്' } }
+            ]
+          }
+        },
+        edappally: {
+          label: { en: 'Edappally', ml: 'ഇടപ്പള്ളി' },
+          coords: [10.0258, 76.3084],
+          transit: {
+            duration: { en: '~38 min', ml: '~38 മിനിറ്റ്' },
+            cost: { en: '₹55 est.', ml: 'ഏകദേശം ₹55' },
+            tip: {
+              en: 'Take the Metro during peak evening hours—avoid driving near Lulu Junction.',
+              ml: 'വൈകുന്നേരങ്ങളിൽ ലുലു ജംഗ്ഷനിലെ തിരക്ക് ഒഴിവാക്കാൻ മെട്രോ തിരഞ്ഞെടുക്കുക.'
+            },
+            steps: [
+              { icon: 'subway', title: { en: "Kochi Metro to Maharaja's College", ml: 'മഹാരാജാസ് കോളേജിലേക്ക് മെട്രോ' }, sub: { en: 'Frequent 7–10 min trains · 15 min', ml: '7–10 മിനിറ്റിലൊരിക്കൽ ട്രെയിൻ · 15 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Auto to High Court Water Metro', ml: 'ഹൈക്കോടതി വാട്ടർ മെട്രോയിലേക്ക് ഓട്ടോ' }, sub: { en: 'Quick hop via Shanmugham Rd · 6 min', ml: 'ഷണ്മുഖം റോഡ് വഴി · 6 മിനിറ്റ്' } },
+              { icon: 'directions_boat', title: { en: 'Water Metro to Fort Kochi', ml: 'ഫോർട്ട് കൊച്ചിയിലേക്ക് വാട്ടർ മെട്രോ' }, sub: { en: 'Bypass all road closures · 15 min', ml: 'റോഡ് തടസ്സങ്ങൾ ഒഴിവാക്കാം · 15 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: '400 m past fishing nets · 4 min', ml: 'ചീനവല കടന്ന് 400 മീറ്റർ · 4 മിനിറ്റ്' } }
+            ]
+          },
+          drive: {
+            duration: { en: '~1 hr 05 min', ml: '~1 മ 05 മിനിറ്റ്' },
+            cost: { en: '23 km · Moderate–Heavy', ml: '23 കി.മീ · തിരക്കുള്ള വഴി' },
+            tip: {
+              en: 'Consider parking near Marine Drive and taking the Water Metro across.',
+              ml: 'മറൈൻ ഡ്രൈവിൽ പാർക്ക് ചെയ്ത് വാട്ടർ മെട്രോയിൽ കയറുന്നത് എളുപ്പമായിരിക്കും.'
+            },
+            steps: [
+              { icon: 'directions_car', title: { en: 'Drive via NH 66 Bypass', ml: 'NH 66 ബൈപ്പാസ് വഴി ഡ്രൈവ്' }, sub: { en: 'Edappally → Vyttila → Kundannoor · 32 min', ml: 'ഇടപ്പള്ളി → വൈറ്റില → കുണ്ടന്നൂർ · 32 മിനിറ്റ്' } },
+              { icon: 'directions_car', title: { en: 'Cross Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടക്കുക' }, sub: { en: 'Expect NYE queue past 6 PM · 20 min', ml: '6 PM-ന് ശേഷം തിരക്ക് പ്രതീക്ഷിക്കുക · 20 മിനിറ്റ്' } },
+              { icon: 'local_parking', title: { en: 'Park at Veli Ground', ml: 'വെളി ഗ്രൗണ്ടിൽ പാർക്ക് ചെയ്യുക' }, sub: { en: 'Festival parking zone · No Beach Rd entry', ml: 'കാർണിവൽ പാർക്കിംഗ് മേഖല' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Flat coastal stretch · 12 min', ml: 'തീരദേശ പാത · 12 മിനിറ്റ്' } }
+            ]
+          }
+        },
+        vyttila: {
+          label: { en: 'Vyttila Hub', ml: 'വൈറ്റില ഹബ്' },
+          coords: [9.9672, 76.3204],
+          transit: {
+            duration: { en: '~35 min', ml: '~35 മിനിറ്റ്' },
+            cost: { en: '₹40 est.', ml: 'ഏകദേശം ₹40' },
+            tip: {
+              en: 'Direct KSRTC carnival shuttle buses also run from Vyttila Mobility Hub till late night.',
+              ml: 'വൈറ്റില ഹബ്ബിൽ നിന്ന് രാത്രി വൈകിയും നേരിട്ടുള്ള KSRTC കാർണിവൽ ബസുകൾ ലഭ്യമാണ്.'
+            },
+            steps: [
+              { icon: 'directions_bus', title: { en: 'KSRTC Shuttle / Feeder to South', ml: 'സൗത്തിലേക്ക് KSRTC ഷട്ടിൽ / മെട്രോ' }, sub: { en: 'Or Metro Vyttila → Ernakulam South · 12 min', ml: 'അല്ലെങ്കിൽ വൈറ്റില → സൗത്ത് മെട്രോ · 12 മിനിറ്റ്' } },
+              { icon: 'directions_boat', title: { en: 'Water Metro from High Court', ml: 'ഹൈക്കോടതിയിൽ നിന്ന് വാട്ടർ മെട്രോ' }, sub: { en: 'High Court → Fort Kochi Jetty · 18 min', ml: 'ഹൈക്കോടതി → ഫോർട്ട് കൊച്ചി · 18 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Via Vasco da Gama Square · 5 min', ml: 'വാസ്കോ ഡ ഗാമ സ്ക്വയർ വഴി · 5 മിനിറ്റ്' } }
+            ]
+          },
+          drive: {
+            duration: { en: '~48 min', ml: '~48 മിനിറ്റ്' },
+            cost: { en: '16 km · Heavy after 4 PM', ml: '16 കി.മീ · 4 PM ശേഷം തിരക്ക്' },
+            tip: {
+              en: 'Use Thoppumpady Parking overflow if Veli Ground reaches capacity.',
+              ml: 'വെളി ഗ്രൗണ്ട് നിറഞ്ഞാൽ തോപ്പുംപടി പാർക്കിംഗ് ഉപയോഗിക്കുക.'
+            },
+            steps: [
+              { icon: 'directions_car', title: { en: 'Kundannoor → Willingdon Island', ml: 'കുണ്ടന്നൂർ → വെല്ലിംഗ്ടൺ ഐലൻഡ്' }, sub: { en: 'Follow NH 966B port road · 22 min', ml: 'NH 966B പോർട്ട് റോഡ് വഴി · 22 മിനിറ്റ്' } },
+              { icon: 'directions_car', title: { en: 'Cross Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടക്കുക' }, sub: { en: 'Turn towards Mattancherry / Veli · 14 min', ml: 'മട്ടാഞ്ചേരി / വെളി ഭാഗത്തേക്ക് · 14 മിനിറ്റ്' } },
+              { icon: 'local_parking', title: { en: 'Park at Veli Ground', ml: 'വെളി ഗ്രൗണ്ടിൽ പാർക്ക് ചെയ്യുക' }, sub: { en: 'Designated festival parking lot', ml: 'കാർണിവൽ പാർക്കിംഗ് മേഖല' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Via KB Jacob Road · 12 min', ml: 'കെ.ബി ജേക്കബ് റോഡ് വഴി · 12 മിനിറ്റ്' } }
+            ]
+          }
+        },
+        south: {
+          label: { en: 'Ernakulam South', ml: 'എറണാകുളം സൗത്ത്' },
+          coords: [9.9686, 76.2895],
+          transit: {
+            duration: { en: '~30 min', ml: '~30 മിനിറ്റ്' },
+            cost: { en: '₹35 est.', ml: 'ഏകദേശം ₹35' },
+            tip: {
+              en: 'Fastest evening route from Ernakulam city center without bridge bottlenecks.',
+              ml: 'പാലങ്ങളിലെ തിരക്കില്ലാതെ നഗരത്തിൽ നിന്ന് എത്താനുള്ള ഏറ്റവും വേഗമേറിയ വഴി.'
+            },
+            steps: [
+              { icon: 'local_taxi', title: { en: 'Auto / Metro to High Court', ml: 'ഹൈക്കോടതിയിലേക്ക് ഓട്ടോ / മെട്രോ' }, sub: { en: 'Ernakulam South → High Court Jetty · 8 min', ml: 'സൗത്ത് → ഹൈക്കോടതി ജെട്ടി · 8 മിനിറ്റ്' } },
+              { icon: 'directions_boat', title: { en: 'Water Metro to Fort Kochi', ml: 'ഫോർട്ട് കൊച്ചിയിലേക്ക് വാട്ടർ മെട്രോ' }, sub: { en: 'AC boat every 15–20 min · 17 min', ml: '15–20 മിനിറ്റിലൊരിക്കൽ എസി ബോട്ട് · 17 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Direct pedestrian corridor · 5 min', ml: 'കാൽനട പാത · 5 മിനിറ്റ്' } }
+            ]
+          },
+          drive: {
+            duration: { en: '~45 min', ml: '~45 മിനിറ്റ്' },
+            cost: { en: '13 km · Slow at bridge', ml: '13 കി.മീ · പാലത്തിൽ തിരക്ക്' },
+            tip: {
+              en: 'Direct road takes longer on Dec 31 due to Beach Road closure at 4 PM.',
+              ml: 'ഡിസം 31-ന് ബീച്ച് റോഡ് 4 മണിക്ക് അടയ്ക്കുന്നതിനാൽ റോഡ് യാത്ര വൈകാം.'
+            },
+            steps: [
+              { icon: 'directions_car', title: { en: 'MG Road → Thevara → Kundannoor', ml: 'MG റോഡ് → തേവര → കുണ്ടന്നൂർ' }, sub: { en: 'South towards Willingdon Island · 18 min', ml: 'വെല്ലിംഗ്ടൺ ഐലൻഡിലേക്ക് · 18 മിനിറ്റ്' } },
+              { icon: 'directions_car', title: { en: 'Cross Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടക്കുക' }, sub: { en: 'Watch for police one-way signs · 15 min', ml: 'വൺ-വേ സൂചനകൾ ശ്രദ്ധിക്കുക · 15 മിനിറ്റ്' } },
+              { icon: 'local_parking', title: { en: 'Park at Veli Ground', ml: 'വെളി ഗ്രൗണ്ടിൽ പാർക്ക് ചെയ്യുക' }, sub: { en: 'Walkable from Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിന് സമീപം' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Via Fort Kochi Beach stretch · 12 min', ml: 'ബീച്ച് റോഡ് വഴി · 12 മിനിറ്റ്' } }
+            ]
+          }
+        },
+        vypeen: {
+          label: { en: 'Vypeen', ml: 'വൈപ്പിൻ' },
+          coords: [9.9744, 76.2445],
+          transit: {
+            duration: { en: '~15 min', ml: '~15 മിനിറ്റ്' },
+            cost: { en: '₹20 est.', ml: 'ഏകദേശം ₹20' },
+            tip: {
+              en: 'Quickest access of all! Both Water Metro and Ro-Ro operate extended NYE trips.',
+              ml: 'ഏറ്റവും എളുപ്പമുള്ള വഴി! വാട്ടർ മെട്രോയും റോ-റോയും പുലർച്ചെ വരെ ഓടും.'
+            },
+            steps: [
+              { icon: 'directions_boat', title: { en: 'Water Metro / Ro-Ro from Vypeen', ml: 'വൈപ്പിനിൽ നിന്ന് വാട്ടർ മെട്രോ / റോ-റോ' }, sub: { en: 'Cross-channel to Fort Kochi Jetty · 10 min', ml: 'ഫോർട്ട് കൊച്ചി ജെട്ടിയിലേക്ക് · 10 മിനിറ്റ്' } },
+              { icon: 'directions_walk', title: { en: 'Walk to Parade Ground', ml: 'പരേഡ് ഗ്രൗണ്ടിലേക്ക് നടക്കുക' }, sub: { en: 'Past Vasco da Gama Square · 5 min', ml: 'വാസ്കോ ഡ ഗാമ സ്ക്വയർ കടന്ന് · 5 മിനിറ്റ്' } }
+            ]
+          },
+          drive: {
+            duration: { en: '~28 min', ml: '~28 മിനിറ്റ്' },
+            cost: { en: 'Ro-Ro Ferry · Wait varies', ml: 'റോ-റോ ഫെറി · കാത്തിരിപ്പ് ഉണ്ടാകാം' },
+            tip: {
+              en: 'Leave your car/bike at Vypeen Jetty parking on Dec 31 to avoid long Ro-Ro queues.',
+              ml: 'ഡിസം 31-ന് റോ-റോ ക്യൂ ഒഴിവാക്കാൻ വാഹനം വൈപ്പിൻ ജെട്ടിയിൽ പാർക്ക് ചെയ്യുക.'
+            },
+            steps: [
+              { icon: 'directions_car', title: { en: 'Drive to Vypeen Ro-Ro Terminal', ml: 'വൈപ്പിൻ റോ-റോ ടെർമിനലിലേക്ക്' }, sub: { en: 'Expect queue 5 PM–11 PM · 12 min', ml: '5 PM–11 PM തിരക്കുണ്ടാകും · 12 മിനിറ്റ്' } },
+              { icon: 'sailing', title: { en: 'Board Ro-Ro Vehicle Ferry', ml: 'റോ-റോ ഫെറിയിൽ കയറുക' }, sub: { en: 'Crossing to Fort Kochi Jetty · 10 min', ml: 'ഫോർട്ട് കൊച്ചിയിലേക്ക് · 10 മിനിറ്റ്' } },
+              { icon: 'local_parking', title: { en: 'Park outside No-Vehicle Zone', ml: 'നിരോധിത മേഖലയ്ക്ക് പുറത്ത് പാർക്കിംഗ്' }, sub: { en: 'No entry to Beach Rd past 4 PM · 6 min walk', ml: '4 PM-ന് ശേഷം ബീച്ച് റോഡ് പ്രവേശനമില്ല' } }
+            ]
+          }
+        }
+      };
+
+      const TRANSIT_SERVICES = [
+        {
+          id: 'kochi-metro',
+          name: { en: 'Kochi Metro', ml: 'കൊച്ചി മെട്രോ' },
+          route: { en: 'Aluva – SN Junction', ml: 'ആലുവ – എസ്.എൻ ജംഗ്ഷൻ' },
+          icon: 'subway',
+          regularOpen: 6 * 60,
+          regularClose: 22 * 60 + 30,
+          regularLabel: '06:00 – 22:30',
+          nyeOpen: 6 * 60,
+          nyeClose: 26 * 60,
+          nyeLabel: '06:00 – 02:00',
+          freqNote: { en: 'Every 7–10 min', ml: '7–10 മിനിറ്റിലൊരിക്കൽ' }
+        },
+        {
+          id: 'water-metro',
+          name: { en: 'Water Metro', ml: 'വാട്ടർ മെട്രോ' },
+          route: { en: 'High Court – Fort Kochi / Vypeen', ml: 'ഹൈക്കോടതി – ഫോർട്ട് കൊച്ചി / വൈപ്പിൻ' },
+          icon: 'directions_boat',
+          regularOpen: 7 * 60,
+          regularClose: 20 * 60 + 30,
+          regularLabel: '07:00 – 20:30',
+          carnivalClose: 23 * 60 + 30,
+          carnivalLabel: '07:00 – 23:30',
+          nyeOpen: 7 * 60,
+          nyeClose: 26 * 60,
+          nyeLabel: '07:00 – 02:00',
+          freqNote: { en: 'Every 15–20 min', ml: '15–20 മിനിറ്റിലൊരിക്കൽ' }
+        },
+        {
+          id: 'roro-ferry',
+          name: { en: 'Ro-Ro Ferry', ml: 'റോ-റോ ഫെറി' },
+          route: { en: 'Fort Kochi – Vypeen', ml: 'ഫോർട്ട് കൊച്ചി – വൈപ്പിൻ' },
+          icon: 'sailing',
+          regularOpen: 6 * 60,
+          regularClose: 22 * 60,
+          regularLabel: '06:00 – 22:00',
+          nyeOpen: 6 * 60,
+          nyeClose: 26 * 60,
+          nyeLabel: '06:00 – 02:00',
+          freqNote: { en: 'Continuous shuttle', ml: 'തുടർച്ചയായ സർവീസ്' }
+        },
+        {
+          id: 'ksrtc-bus',
+          name: { en: 'KSRTC & City Buses', ml: 'KSRTC & സിറ്റി ബസുകൾ' },
+          route: { en: 'Vyttila / South – Fort Kochi', ml: 'വൈറ്റില / സൗത്ത് – ഫോർട്ട് കൊച്ചി' },
+          icon: 'directions_bus',
+          regularOpen: 5 * 60 + 30,
+          regularClose: 23 * 60,
+          regularLabel: '05:30 – 23:00',
+          nyeOpen: 5 * 60 + 30,
+          nyeClose: 26 * 60,
+          nyeLabel: '05:30 – 02:00',
+          freqNote: { en: 'Every 10–15 min', ml: '10–15 മിനിറ്റിലൊരിക്കൽ' }
+        }
+      ];
+
+      const RESTRICTIONS_TIMELINE = [
+        {
+          time: { en: '2:00 PM Daily (Peak Days)', ml: 'ഉച്ചയ്ക്ക് 2:00 (തിരക്കുള്ള ദിവസങ്ങൾ)' },
+          title: { en: 'Heavy Vehicle Ban', ml: 'ഭാരവാഹന നിരോധനം' },
+          desc: { en: 'No trucks or private buses past Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടന്ന് ട്രക്കുകൾക്കും സ്വകാര്യ ബസുകൾക്കും വിലക്ക്' }
+        },
+        {
+          time: { en: '4:00 PM Daily', ml: 'വൈകിട്ട് 4:00 മുതൽ' },
+          title: { en: 'Beach Road Closure', ml: 'ബീച്ച് റോഡ് ഗതാഗത നിരോധനം' },
+          desc: { en: 'No-vehicle pedestrian zone from Calvathy to Veli Ground', ml: 'കൽവത്തി മുതൽ വെളി ഗ്രൗണ്ട് വരെ കാൽനട യാത്രക്കാർക്ക് മാത്രം' }
+        },
+        {
+          time: { en: 'Dec 31, 6:00 PM – Jan 1, 2:00 AM', ml: 'ഡിസം 31, 6:00 PM – ജനു 1, 2:00 AM' },
+          title: { en: 'Pappanji Crowd Control', ml: 'പാപ്പാഞ്ഞി ജനത്തിരക്ക് നിയന്ത്രണം' },
+          desc: { en: 'Parade Ground perimeter strictly pedestrian-only. Use Water Metro.', ml: 'പരേഡ് ഗ്രൗണ്ട് പരിസരം കാൽനടക്കാർക്ക് മാത്രം. വാട്ടർ മെട്രോ ഉപയോഗിക്കുക.' }
+        },
+        {
+          time: { en: 'Jan 1, 1:00 PM', ml: 'ജനുവരി 1, ഉച്ചയ്ക്ക് 1:00' },
+          title: { en: 'Carnival Rally Route', ml: 'കാർണിവൽ റാലി റൂട്ട്' },
+          desc: { en: 'Veli Ground to Parade Ground closed to all traffic', ml: 'വെളി ഗ്രൗണ്ട് മുതൽ പരേഡ് ഗ്രൗണ്ട് വരെ എല്ലാ വാഹനങ്ങൾക്കും വിലക്ക്' }
+        }
+      ];
+
+      /* ============================================================
+         2. GLOBAL STATE & HELPERS
+         ============================================================ */
+      let map = null;
+      let markersLayer = null;
+      let noVehiclePolygon = null;
+      let routingControl = null;
+      let fallbackRouteLine = null;
+      let userMarker = null;
+      let userAccuracyCircle = null;
+      let userCoords = null;
+      let activeFilter = 'all';
+      let selectedLandmark = LANDMARKS[0];
+      let currentRouteOriginMode = 'transit';
+      let activeRouteStatusState = null; // keeps route status text translated
+      const markerById = new Map();
+      const SAVED_PARKING_KEY = 'kc2026_saved_parking';
+      const SAVED_CAR_ID = '__saved_car__';
+      let savedParking = null; // { lat, lng, savedAt }
+      let savedCarMarker = null;
+      let toastTimer = null;
+
+      try {
+        const rawPark = localStorage.getItem(SAVED_PARKING_KEY);
+        if (rawPark) {
+          const parsed = JSON.parse(rawPark);
+          if (parsed && typeof parsed.lat === 'number' && typeof parsed.lng === 'number') {
+            savedParking = parsed;
+          }
+        }
+      } catch (e) { /* ignore malformed storage */ }
+
+      function getSavedCarLandmark() {
+        if (!savedParking) return null;
+        const timeStr = savedParking.savedAt
+          ? new Date(savedParking.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : '--:--';
+        return {
+          id: SAVED_CAR_ID,
+          title: UI_TEXT.en.savedCarTitle,
+          i18nTitle: 'savedCarTitle',
+          category: 'parking',
+          isSavedCar: true,
+          icon: 'directions_car',
+          coords: [savedParking.lat, savedParking.lng],
+          desc: t('savedCarDesc').replace('{time}', timeStr)
+        };
+      }
+
+      function t(key) {
+        return (UI_TEXT[currentLang] && UI_TEXT[currentLang][key] !== undefined)
+          ? UI_TEXT[currentLang][key]
+          : UI_TEXT.en[key];
+      }
+
+      function loc(obj) {
+        if (!obj) return '';
+        if (typeof obj === 'string') return obj;
+        return obj[currentLang] || obj.en || '';
+      }
+
+      function showToast(message, icon = 'info', duration = 3000) {
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastMsg = document.getElementById('toast-message');
+        if (!toast) return;
+        toastIcon.textContent = icon;
+        toastMsg.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, duration);
+      }
+
+      function haversineKm(a, b) {
+        const R = 6371;
+        const dLat = ((b[0] - a[0]) * Math.PI) / 180;
+        const dLng = ((b[1] - a[1]) * Math.PI) / 180;
+        const s1 = Math.sin(dLat / 2);
+        const s2 = Math.sin(dLng / 2);
+        const q = s1 * s1 + Math.cos((a[0] * Math.PI) / 180) * Math.cos((b[0] * Math.PI) / 180) * s2 * s2;
+        return 2 * R * Math.atan2(Math.sqrt(q), Math.sqrt(1 - q));
+      }
+
+      function formatDistanceFromRef(coords) {
+        if (userCoords) {
+          const d = haversineKm(userCoords, coords);
+          const val = d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1)} km`;
+          return `${val} ${t('distFromYou')}`;
+        }
+        const d = haversineKm(FORT_KOCHI_CENTER, coords);
+        return d < 0.08 ? t('distCentral') : `${d.toFixed(1)} km ${t('distFromCenter')}`;
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function minutesToHHMM(totalMin) {
+        const m = ((totalMin % 1440) + 1440) % 1440;
+        return `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
+      }
+
+      /* ============================================================
+         3. PAPPANJI LIVE COUNTDOWN TIMER (Dec 31, 2026 Midnight IST)
+         ============================================================ */
+      function updateCountdown() {
+        const diff = PAPPANJI_TARGET_MS - Date.now();
+        const mapDisp = document.getElementById('map-countdown-display');
+        const gridEl = document.getElementById('countdown-grid');
+        const doneEl = document.getElementById('countdown-done');
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+
+        if (diff <= 0) {
+          if (mapDisp) mapDisp.textContent = t('happyNewYear');
+          if (gridEl) gridEl.hidden = true;
+          if (doneEl) doneEl.hidden = false;
+          return;
+        }
+
+        const totalSecs = Math.floor(diff / 1000);
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+        const u = t('shortUnits');
+
+        if (mapDisp) {
+          mapDisp.textContent = `${pad2(days)}${u.d} : ${pad2(hours)}${u.h} : ${pad2(mins)}${u.m} : ${pad2(secs)}${u.s}`;
+        }
+        if (gridEl) gridEl.hidden = false;
+        if (doneEl) doneEl.hidden = true;
+        if (dEl) dEl.textContent = pad2(days);
+        if (hEl) hEl.textContent = pad2(hours);
+        if (mEl) mEl.textContent = pad2(mins);
+        if (sEl) sEl.textContent = pad2(secs);
+      }
+
+      /* ============================================================
+         4. LANGUAGE TOGGLE & FULL UI TRANSLATION ENGINE
+         ============================================================ */
+      function applyStaticTranslations() {
+        document.documentElement.lang = currentLang;
+        document.documentElement.classList.toggle('lang-ml', currentLang === 'ml');
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (UI_TEXT[currentLang][key] !== undefined) {
+            el.textContent = UI_TEXT[currentLang][key];
+          }
+        });
+
+        // Sync every EN | മല toggle instance across tabs
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const isActive = btn.getAttribute('data-lang') === currentLang;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+
+        // Update dropdown options
+        const originSelect = document.getElementById('origin-select');
+        if (originSelect) {
+          Array.from(originSelect.options).forEach((opt) => {
+            const origin = ROUTE_ORIGINS[opt.value];
+            if (origin) opt.textContent = loc(origin.label);
+          });
+        }
+
+        // Update No-Vehicle Zone tooltip
+        if (noVehiclePolygon && noVehiclePolygon.getTooltip()) {
+          noVehiclePolygon.setTooltipContent(t('zoneTooltip'));
+        }
+
+        // Refresh WhatsApp share message
+        updateWhatsappLink();
+
+        // Re-render dynamic views
+        // Refresh parking toggle button label/state & active route bottom-sheet distance
+        updateParkingToggleUI();
+        renderSavedCarMarker();
+        if (selectedLandmark) {
+          if (selectedLandmark.isSavedCar) {
+            selectedLandmark = getSavedCarLandmark();
+          }
+          renderBottomSheet(selectedLandmark);
+        }
+        renderMarkers();
+        renderTransitBoard();
+        renderRouteCard();
+        renderRestrictionsList();
+        updateCountdown();
+
+        // Refresh active route status text if visible
+        if (activeRouteStatusState) {
+          const stText = document.getElementById('route-status-text');
+          if (stText) {
+            if (activeRouteStatusState.type === 'calculating') {
+              stText.textContent = t('calculatingRoute');
+            } else if (activeRouteStatusState.type === 'osrm') {
+              stText.textContent = `${activeRouteStatusState.km} km · ~${activeRouteStatusState.mins} min`;
+            } else if (activeRouteStatusState.type === 'offline') {
+              stText.textContent = `~${activeRouteStatusState.km} km ${t('directOffline')}`;
+            }
+          }
+        }
+
+        // Ensure Leaflet adjusts if header height shifted slightly
+        if (map && !document.getElementById('view-map').hidden) {
+          requestAnimationFrame(() => map.invalidateSize({ animate: false }));
+        }
+      }
+
+      function setLanguage(lang, announce = true) {
+        if (lang !== 'en' && lang !== 'ml') return;
+        currentLang = lang;
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (e) { /* ignore */ }
+        applyStaticTranslations();
+        if (announce) {
+          showToast(t('langSwitched'), 'translate', 1800);
+        }
+      }
+
+      function initLanguageToggles() {
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetLang = btn.getAttribute('data-lang');
+            if (targetLang !== currentLang) {
+              setLanguage(targetLang, true);
+            }
+          });
+        });
+      }
+
+      /* ============================================================
+         5. LEAFLET MAP INITIALIZATION
+         ============================================================ */
+      function initMap() {
+        map = L.map('map', {
+          center: FORT_KOCHI_CENTER,
+          zoom: 15,
+          minZoom: 11,
+          maxZoom: 19,
+          zoomControl: false,
+          attributionControl: true
+        });
+
+        // OpenStreetMap Free Tiles (dark-inverted via CSS on .leaflet-tile-pane)
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors',
+          maxZoom: 19
+        }).addTo(map);
+
+        // Translucent Red No-Vehicle Zone Polygon
+        noVehiclePolygon = L.polygon(NO_VEHICLE_ZONE_COORDS, {
+          color: '#DC2626',
+          weight: 1.5,
+          dashArray: '5, 5',
+          fillColor: '#DC2626',
+          fillOpacity: 0.18
+        }).addTo(map);
+
+        noVehiclePolygon.bindTooltip(t('zoneTooltip'), {
+          direction: 'center',
+          className: 'kc-zone-tooltip',
+          sticky: true
+        });
+
+        noVehiclePolygon.on('click', () => {
+          const closure = LANDMARKS.find((l) => l.id === 'beach-closure');
+          if (closure) selectLandmark(closure, false);
+        });
+
+        markersLayer = L.layerGroup().addTo(map);
+        renderMarkers();
+        renderSavedCarMarker();
+        updateParkingToggleUI();
+        selectLandmark(LANDMARKS[0], false);
+
+        // Map Controls
+        document.getElementById('btn-zoom-in').addEventListener('click', () => map.zoomIn());
+        document.getElementById('btn-zoom-out').addEventListener('click', () => map.zoomOut());
+        document.getElementById('btn-recenter').addEventListener('click', () => {
+          map.flyTo(FORT_KOCHI_CENTER, 15, { duration: 0.65 });
+          showToast(t('toastCentered'), 'home_pin', 1800);
+        });
+        document.getElementById('btn-locate-me').addEventListener('click', locateUser);
+        document.getElementById('btn-parking-pin').addEventListener('click', handleParkingPinToggle);
+        document.getElementById('btn-clear-parking').addEventListener('click', clearSavedParking);
+        document.getElementById('btn-clear-route').addEventListener('click', clearActiveRoute);
+
+        // Tap countdown strip to jump to Parade Ground (Pappanji arena)
+        document.getElementById('btn-countdown-jump').addEventListener('click', () => {
+          const parade = LANDMARKS.find((l) => l.id === 'parade-ground');
+          if (parade) {
+            selectLandmark(parade, true);
+            showToast(t('toastPappanjiJump'), 'local_fire_department', 2000);
+          }
+        });
+
+        document.getElementById('btn-navigate').addEventListener('click', () => {
+          if (!selectedLandmark) return;
+          const destId = selectedLandmark.id;
+          const destLabel = selectedLandmark.isSavedCar ? t('savedCarTitle') : loc(selectedLandmark.title);
+          if (userCoords) {
+            routeBetween(userCoords, selectedLandmark.coords, `${t('yourLocation')} → ${destLabel}`, destId);
+          } else {
+            const useSouth = destId === 'wm-high-court';
+            const fallbackOrigin = useSouth ? [9.96862, 76.28945] : [9.98386, 76.27270];
+            const fallbackName = useSouth ? t('southFallback') : t('highCourtFallback');
+            routeBetween(fallbackOrigin, selectedLandmark.coords, `${fallbackName} → ${destLabel}`, destId);
+            showToast(t('toastFallbackRoute').replace('{name}', fallbackName), 'my_location', 3600);
+          }
+        });
+      }
+
+      function buildMarkerIcon(landmark, isSelected) {
+        return L.divIcon({
+          className: 'kc-marker-wrap',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          html: `<div class="kc-pin cat-${landmark.category}${isSelected ? ' is-selected' : ''}" role="button" aria-label="${loc(landmark.title)}">
+                   <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">${landmark.icon}</span>
+                 </div>`
+        });
+      }
+
+      function renderMarkers() {
+        if (!markersLayer) return;
+        markersLayer.clearLayers();
+        markerById.clear();
+
+        LANDMARKS.forEach((lm) => {
+          if (activeFilter !== 'all' && lm.category !== activeFilter) return;
+          const isSelected = selectedLandmark && selectedLandmark.id === lm.id;
+          const marker = L.marker(lm.coords, { icon: buildMarkerIcon(lm, isSelected) });
+          marker.on('click', () => selectLandmark(lm, true));
+          marker.addTo(markersLayer);
+          markerById.set(lm.id, marker);
+        });
+
+        if (noVehiclePolygon) {
+          if (activeFilter === 'all' || activeFilter === 'restrictions') {
+            noVehiclePolygon.setStyle({ opacity: 0.95, fillOpacity: activeFilter === 'restrictions' ? 0.28 : 0.16 });
+          } else {
+            noVehiclePolygon.setStyle({ opacity: 0.35, fillOpacity: 0.05 });
+          }
+        }
+      }
+
+      function renderBottomSheet(landmark) {
+        const badgeEl = document.getElementById('sheet-badge');
+        const distEl = document.getElementById('sheet-distance');
+        const titleEl = document.getElementById('sheet-title');
+        const descEl = document.getElementById('sheet-desc');
+        const navLabelEl = document.getElementById('btn-navigate-label');
+        const clearParkBtn = document.getElementById('btn-clear-parking');
+
+        if (landmark.isSavedCar) {
+          badgeEl.textContent = t('savedCarBadge');
+          badgeEl.className = 'px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider border bg-live/15 text-live border-live/40';
+          titleEl.textContent = t('savedCarTitle');
+          descEl.textContent = landmark.desc;
+          if (navLabelEl) navLabelEl.textContent = t('navToMyCar');
+          if (clearParkBtn) clearParkBtn.hidden = false;
+        } else {
+          const meta = CATEGORY_META[landmark.category];
+          badgeEl.textContent = loc(meta.label);
+          badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider border ${meta.badgeClass}`;
+          titleEl.textContent = loc(landmark.title);
+          descEl.textContent = loc(landmark.desc);
+          if (navLabelEl) navLabelEl.textContent = t('btnNavigate');
+          if (clearParkBtn) clearParkBtn.hidden = true;
+        }
+
+        // Sync distance with active OSRM road route when routing to this selected spot
+        if (
+          activeRouteStatusState &&
+          activeRouteStatusState.type === 'osrm' &&
+          activeRouteStatusState.destId === landmark.id
+        ) {
+          distEl.textContent = `${activeRouteStatusState.km} km ${t('roadLabel')}`;
+        } else {
+          distEl.textContent = formatDistanceFromRef(landmark.coords);
+        }
+      }
+
+      function selectLandmark(landmark, panTo = false) {
+        selectedLandmark = landmark;
+        renderBottomSheet(landmark);
+
+        markerById.forEach((marker, id) => {
+          const lm = LANDMARKS.find((item) => item.id === id);
+          if (lm) {
+            marker.setIcon(buildMarkerIcon(lm, id === landmark.id));
+          }
+        });
+        if (savedCarMarker) {
+          savedCarMarker.setIcon(buildSavedCarIcon(landmark.id === SAVED_CAR_ID));
+        }
+
+        if (panTo && map) {
+          map.panTo(landmark.coords, { animate: true, duration: 0.4 });
+        }
+      }
+
+      /* ============================================================
+         6B. SAVE MY PARKING PIN (localStorage: kc2026_saved_parking)
+         ============================================================ */
+      function buildSavedCarIcon(isSelected) {
+        return L.divIcon({
+          className: 'kc-marker-wrap',
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          html: `<div class="kc-pin is-saved-car${isSelected ? ' is-selected' : ''}" role="button" aria-label="${t('savedCarTitle')}">
+                   <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">directions_car</span>
+                 </div>`
+        });
+      }
+
+      function renderSavedCarMarker() {
+        if (!map) return;
+        if (!savedParking) {
+          if (savedCarMarker) {
+            map.removeLayer(savedCarMarker);
+            savedCarMarker = null;
+          }
+          return;
+        }
+        const coords = [savedParking.lat, savedParking.lng];
+        const isSelected = selectedLandmark && selectedLandmark.id === SAVED_CAR_ID;
+        if (!savedCarMarker) {
+          savedCarMarker = L.marker(coords, {
+            icon: buildSavedCarIcon(isSelected),
+            zIndexOffset: 850
+          }).addTo(map);
+          savedCarMarker.on('click', () => {
+            const carLm = getSavedCarLandmark();
+            if (carLm) selectLandmark(carLm, true);
+          });
+        } else {
+          savedCarMarker.setLatLng(coords).setIcon(buildSavedCarIcon(isSelected));
+        }
+      }
+
+      function updateParkingToggleUI() {
+        const btn = document.getElementById('btn-parking-pin');
+        const icon = document.getElementById('parking-pin-icon');
+        if (!btn || !icon) return;
+        if (savedParking) {
+          btn.classList.remove('border-outline-variant', 'text-on-surface-muted');
+          btn.classList.add('border-live', 'text-live', 'bg-live/10');
+          btn.setAttribute('aria-label', t('findMyCar'));
+          btn.setAttribute('title', t('findMyCar'));
+          icon.textContent = 'directions_car';
+        } else {
+          btn.classList.remove('border-live', 'text-live', 'bg-live/10');
+          btn.classList.add('border-outline-variant', 'text-on-surface-muted');
+          btn.setAttribute('aria-label', t('parkHere'));
+          btn.setAttribute('title', t('parkHere'));
+          icon.textContent = 'local_parking';
+        }
+      }
+
+      function saveParkingAt(lat, lng) {
+        savedParking = { lat, lng, savedAt: new Date().toISOString() };
+        try {
+          localStorage.setItem(SAVED_PARKING_KEY, JSON.stringify(savedParking));
+        } catch (e) { /* ignore quota errors */ }
+        renderSavedCarMarker();
+        updateParkingToggleUI();
+        const carLm = getSavedCarLandmark();
+        if (carLm) selectLandmark(carLm, true);
+        showToast(t('toastCarSaved'), 'directions_car', 2400);
+      }
+
+      function handleParkingPinToggle() {
+        if (savedParking) {
+          const carLm = getSavedCarLandmark();
+          if (carLm) {
+            selectLandmark(carLm, false);
+            if (map) map.flyTo(carLm.coords, 16, { duration: 0.6 });
+            showToast(t('toastCarFound'), 'directions_car', 2200);
+          }
+          return;
+        }
+        if (userCoords) {
+          saveParkingAt(userCoords[0], userCoords[1]);
+          return;
+        }
+        if (!navigator.geolocation) {
+          showToast(t('toastGpsUnsupported'), 'error');
+          return;
+        }
+        showToast(t('toastGpsAcquiring'), 'my_location', 2500);
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userCoords = [pos.coords.latitude, pos.coords.longitude];
+            saveParkingAt(userCoords[0], userCoords[1]);
+          },
+          () => {
+            showToast(t('toastCarNeedGps'), 'location_off', 3600);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+        );
+      }
+
+      function clearSavedParking() {
+        if (activeRouteStatusState && activeRouteStatusState.destId === SAVED_CAR_ID) {
+          clearActiveRoute();
+        }
+        savedParking = null;
+        try {
+          localStorage.removeItem(SAVED_PARKING_KEY);
+        } catch (e) { /* ignore */ }
+        renderSavedCarMarker();
+        updateParkingToggleUI();
+        selectLandmark(LANDMARKS[0], false);
+        showToast(t('toastCarCleared'), 'delete_outline', 2200);
+      }
+
+      /* ============================================================
+         6. GEOLOCATION ("LOCATE ME" GPS BUTTON)
+         ============================================================ */
+      function locateUser() {
+        const icon = document.getElementById('locate-icon');
+        if (!navigator.geolocation) {
+          showToast(t('toastGpsUnsupported'), 'error');
+          return;
+        }
+        icon.textContent = 'gps_not_fixed';
+        showToast(t('toastGpsAcquiring'), 'my_location', 2500);
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            const acc = pos.coords.accuracy || 40;
+            userCoords = [lat, lng];
+            icon.textContent = 'gps_fixed';
+
+            if (!userMarker) {
+              userMarker = L.marker(userCoords, {
+                icon: L.divIcon({
+                  className: 'kc-marker-wrap',
+                  iconSize: [16, 16],
+                  iconAnchor: [8, 8],
+                  html: '<div class="user-location-dot" aria-label="Your current location"></div>'
+                }),
+                zIndexOffset: 900
+              }).addTo(map);
+            } else {
+              userMarker.setLatLng(userCoords);
+            }
+
+            if (!userAccuracyCircle) {
+              userAccuracyCircle = L.circle(userCoords, {
+                radius: Math.min(acc, 250),
+                color: '#3B82F6',
+                weight: 1,
+                fillColor: '#3B82F6',
+                fillOpacity: 0.12
+              }).addTo(map);
+            } else {
+              userAccuracyCircle.setLatLng(userCoords).setRadius(Math.min(acc, 250));
+            }
+
+            map.flyTo(userCoords, 15, { duration: 0.7 });
+            if (selectedLandmark) {
+              renderBottomSheet(selectedLandmark);
+            }
+            showToast(t('toastGpsFound'), 'check_circle', 2200);
+          },
+          (err) => {
+            icon.textContent = 'my_location';
+            showToast(err.code === 1 ? t('toastGpsDenied') : t('toastGpsFailed'), 'location_off', 3600);
+          },
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 }
+        );
+      }
+
+      /* ============================================================
+         7. IN-APP OSRM ROUTING (LEAFLET ROUTING MACHINE)
+         ============================================================ */
+      function clearActiveRoute() {
+        if (routingControl && map) {
+          try { map.removeControl(routingControl); } catch (e) { /* ignore */ }
+          routingControl = null;
+        }
+        if (fallbackRouteLine && map) {
+          map.removeLayer(fallbackRouteLine);
+          fallbackRouteLine = null;
+        }
+        activeRouteStatusState = null;
+        document.getElementById('route-status-pill').hidden = true;
+        document.getElementById('route-status-spacer').hidden = false;
+        if (selectedLandmark) {
+          renderBottomSheet(selectedLandmark);
+        }
+      }
+
+      function routeBetween(startCoords, endCoords, labelText, destId = null) {
+        if (!map) return;
+        clearActiveRoute();
+
+        const statusPill = document.getElementById('route-status-pill');
+        const statusSpacer = document.getElementById('route-status-spacer');
+        const statusText = document.getElementById('route-status-text');
+
+        statusPill.hidden = false;
+        statusSpacer.hidden = true;
+        activeRouteStatusState = { type: 'calculating', destId };
+        statusText.textContent = t('calculatingRoute');
+
+        try {
+          routingControl = L.Routing.control({
+            waypoints: [
+              L.latLng(startCoords[0], startCoords[1]),
+              L.latLng(endCoords[0], endCoords[1])
+            ],
+            router: L.Routing.osrmv1({
+              serviceUrl: 'https://router.project-osrm.org/route/v1',
+              profile: 'driving'
+            }),
+            lineOptions: {
+              styles: [
+                { color: '#0A0A0A', opacity: 0.7, weight: 8 },
+                { color: '#E5A93C', opacity: 0.95, weight: 4.5 }
+              ],
+              extendToWaypoints: true,
+              missingRouteTolerance: 0
+            },
+            show: false,
+            addWaypoints: false,
+            routeWhileDragging: false,
+            draggableWaypoints: false,
+            fitSelectedRoutes: false,
+            showAlternatives: false,
+            createMarker: function () { return null; }
+          }).addTo(map);
+
+          routingControl.on('routesfound', (e) => {
+            const route = e.routes && e.routes[0];
+            if (!route) return;
+            const km = (route.summary.totalDistance / 1000).toFixed(1);
+            const mins = Math.max(1, Math.round(route.summary.totalTime / 60));
+            activeRouteStatusState = { type: 'osrm', km, mins, destId };
+            statusText.textContent = `${km} km · ~${mins} min`;
+            if (selectedLandmark && (!destId || selectedLandmark.id === destId)) {
+              renderBottomSheet(selectedLandmark);
+            }
+            map.fitBounds(L.latLngBounds(route.coordinates), { padding: [70, 90] });
+            showToast(`${labelText} (${km} km)`, 'directions', 2800);
+          });
+
+          routingControl.on('routingerror', () => {
+            if (routingControl && map) {
+              try { map.removeControl(routingControl); } catch (err) { /* ignore */ }
+              routingControl = null;
+            }
+            fallbackRouteLine = L.polyline([startCoords, endCoords], {
+              color: '#E5A93C',
+              weight: 3.5,
+              dashArray: '8, 6',
+              opacity: 0.9
+            }).addTo(map);
+            const km = haversineKm(startCoords, endCoords).toFixed(1);
+            activeRouteStatusState = { type: 'offline', km, destId };
+            statusText.textContent = `~${km} km ${t('directOffline')}`;
+            map.fitBounds(fallbackRouteLine.getBounds(), { padding: [70, 90] });
+            showToast(t('toastOsrmBusy'), 'wifi_off', 3500);
+          });
+        } catch (err) {
+          fallbackRouteLine = L.polyline([startCoords, endCoords], {
+            color: '#E5A93C',
+            weight: 3.5,
+            dashArray: '8, 6'
+          }).addTo(map);
+          const km = haversineKm(startCoords, endCoords).toFixed(1);
+          activeRouteStatusState = { type: 'offline', km, destId };
+          statusText.textContent = `~${km} km ${t('directLabel')}`;
+          map.fitBounds(fallbackRouteLine.getBounds(), { padding: [70, 90] });
+        }
+      }
+
+      /* ============================================================
+         8. CATEGORY FILTER PILLS
+         ============================================================ */
+      function initFilters() {
+        const pills = document.querySelectorAll('.filter-pill');
+        pills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            activeFilter = pill.getAttribute('data-filter');
+            pills.forEach((p) => {
+              p.setAttribute('aria-pressed', 'false');
+              p.classList.remove('bg-accent', 'text-on-accent');
+              p.classList.add('glass-surface', 'border', 'border-outline-variant', 'text-on-surface-muted');
+            });
+            pill.setAttribute('aria-pressed', 'true');
+            pill.classList.remove('glass-surface', 'border', 'border-outline-variant', 'text-on-surface-muted');
+            pill.classList.add('bg-accent', 'text-on-accent');
+
+            renderMarkers();
+
+            const matches = activeFilter === 'all'
+              ? LANDMARKS
+              : LANDMARKS.filter((lm) => lm.category === activeFilter);
+            if (matches.length > 0 && (!selectedLandmark || (activeFilter !== 'all' && selectedLandmark.category !== activeFilter))) {
+              selectLandmark(matches[0], false);
+            }
+            if (matches.length > 0 && map) {
+              if (activeFilter === 'all') {
+                map.flyTo(FORT_KOCHI_CENTER, 15, { duration: 0.5 });
+              } else if (matches.length === 1) {
+                map.flyTo(matches[0].coords, 16, { duration: 0.5 });
+              } else {
+                map.fitBounds(L.latLngBounds(matches.map((m) => m.coords)), { padding: [80, 100], maxZoom: 15 });
+              }
+            }
+          });
+        });
+      }
+
+      /* ============================================================
+         9. LIVE TRANSIT STATUS ENGINE (USES new Date())
+         ============================================================ */
+      function isNyeExtendedWindow(dateObj) {
+        const month = dateObj.getMonth();
+        const day = dateObj.getDate();
+        const hour = dateObj.getHours();
+        return (month === 11 && day === 31) || (month === 0 && day === 1 && hour < 3);
+      }
+
+      function isCarnivalPeakWeek(dateObj) {
+        const month = dateObj.getMonth();
+        const day = dateObj.getDate();
+        return (month === 11 && day >= 26) || (month === 0 && day <= 1);
+      }
+
+      function computeServiceStatus(service, now) {
+        const nye = isNyeExtendedWindow(now);
+        const carnival = isCarnivalPeakWeek(now);
+
+        let openMin = service.regularOpen;
+        let closeMin = service.regularClose;
+        let scheduleLabel = service.regularLabel;
+        let extTag = '';
+
+        if (nye) {
+          openMin = service.nyeOpen;
+          closeMin = service.nyeClose;
+          scheduleLabel = service.nyeLabel;
+          extTag = t('extNye');
+        } else if (carnival && service.carnivalClose) {
+          closeMin = service.carnivalClose;
+          scheduleLabel = service.carnivalLabel;
+          extTag = t('extCarnival');
+        }
+
+        const currentMinRaw = now.getHours() * 60 + now.getMinutes();
+        const currentMin = (closeMin > 1440 && currentMinRaw < 240)
+          ? currentMinRaw + 1440
+          : currentMinRaw;
+
+        const isOpen = currentMin >= openMin && currentMin < closeMin;
+        const minsLeft = closeMin - currentMin;
+
+        if (isOpen && minsLeft <= 45) {
+          return {
+            statusText: `${t('statusClosing')} ${minutesToHHMM(closeMin)}`,
+            dotClass: 'bg-accent',
+            textClass: 'text-accent',
+            ariaLabel: 'Closing soon',
+            scheduleLabel,
+            extTag
+          };
+        }
+
+        if (isOpen) {
+          return {
+            statusText: t('statusLive'),
+            dotClass: 'bg-live dot-pulse-live',
+            textClass: 'text-live',
+            ariaLabel: 'Live',
+            scheduleLabel,
+            extTag
+          };
+        }
+
+        return {
+          statusText: `${t('statusOpens')} ${minutesToHHMM(openMin)}`,
+          dotClass: 'bg-danger',
+          textClass: 'text-danger',
+          ariaLabel: 'Closed',
+          scheduleLabel,
+          extTag
+        };
+      }
+
+      function renderTransitBoard() {
+        const now = new Date();
+        const clockEl = document.getElementById('transit-clock');
+        const container = document.getElementById('transit-cards');
+        const nyePill = document.getElementById('nye-active-pill');
+
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+        if (nyePill) {
+          nyePill.hidden = !isNyeExtendedWindow(now);
+        }
+        if (!container) return;
+
+        container.innerHTML = TRANSIT_SERVICES.map((svc) => {
+          const st = computeServiceStatus(svc, now);
+          const extBadge = st.extTag
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-accent/15 text-accent border border-accent/30">${st.extTag}</span>`
+            : '';
+
+          return `
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-outline-variant/80 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-lg min-w-0">
+                <span class="material-symbols-outlined text-headline-lg text-accent shrink-0" aria-hidden="true">${svc.icon}</span>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="font-title text-title-md text-on-surface">${loc(svc.name)}</h2>
+                    ${extBadge}
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5 truncate">${loc(svc.route)}</p>
+                  <p class="font-label text-[11px] text-on-surface-muted/80 mt-0.5">${loc(svc.freqNote)}</p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <span role="status" aria-label="${st.ariaLabel}" class="w-2 h-2 rounded-full ${st.dotClass}"></span>
+                  <span class="font-label text-label-sm font-medium ${st.textClass} text-right">${st.statusText}</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${st.scheduleLabel}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* ============================================================
+         10. SMART ROUTE FINDER ("EASIEST WAY TO REACH")
+         ============================================================ */
+      function renderRouteCard() {
+        const originSelect = document.getElementById('origin-select');
+        const originKey = originSelect ? originSelect.value : 'aluva';
+        const origin = ROUTE_ORIGINS[originKey] || ROUTE_ORIGINS.aluva;
+        const plan = origin[currentRouteOriginMode];
+
+        document.getElementById('route-summary-label').textContent =
+          currentRouteOriginMode === 'transit' ? t('recTransit') : t('recDrive');
+        document.getElementById('route-summary-title').textContent =
+          `${loc(origin.label)} → ${t('paradeDest')}`;
+        document.getElementById('route-summary-time').textContent = loc(plan.duration);
+        document.getElementById('route-summary-meta').textContent = loc(plan.cost);
+        document.getElementById('route-tip-text').textContent = loc(plan.tip);
+
+        const list = document.getElementById('route-steps-list');
+        list.innerHTML = plan.steps.map((step, idx) => {
+          const isLast = idx === plan.steps.length - 1;
+          return `
+            <li class="flex items-start gap-gutter-lg relative ${isLast ? '' : 'route-step-line'}">
+              <div class="w-6 h-6 rounded-full bg-surface-elevated border border-outline-variant flex items-center justify-center shrink-0 mt-0.5 z-10">
+                <span class="material-symbols-outlined text-[15px] text-accent" aria-hidden="true">${step.icon}</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface">${loc(step.title)}</p>
+                <p class="font-body text-body-sm text-on-surface-muted mt-0.5 tabular-nums">${loc(step.sub)}</p>
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        const panel = document.getElementById('panel-route-card');
+        panel.setAttribute('aria-labelledby', currentRouteOriginMode === 'transit' ? 'tab-transit' : 'tab-drive');
+      }
+
+      function initRoutesTab() {
+        const originSelect = document.getElementById('origin-select');
+        const modeTabs = document.querySelectorAll('.mode-tab');
+
+        originSelect.addEventListener('change', renderRouteCard);
+
+        modeTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            currentRouteOriginMode = tab.getAttribute('data-mode');
+            modeTabs.forEach((tEl) => {
+              tEl.setAttribute('aria-selected', 'false');
+              tEl.setAttribute('tabindex', '-1');
+              tEl.classList.remove('bg-accent', 'text-on-accent');
+              tEl.classList.add('text-on-surface-muted');
+            });
+            tab.setAttribute('aria-selected', 'true');
+            tab.setAttribute('tabindex', '0');
+            tab.classList.remove('text-on-surface-muted');
+            tab.classList.add('bg-accent', 'text-on-accent');
+            renderRouteCard();
+          });
+        });
+
+        document.getElementById('btn-show-route-on-map').addEventListener('click', () => {
+          const originKey = originSelect.value;
+          const origin = ROUTE_ORIGINS[originKey];
+          if (!origin) return;
+          const destination = currentRouteOriginMode === 'drive'
+            ? LANDMARKS.find((l) => l.id === 'veli-parking')
+            : LANDMARKS.find((l) => l.id === 'parade-ground');
+
+          switchTab('map');
+          setTimeout(() => {
+            selectLandmark(destination, false);
+            routeBetween(origin.coords, destination.coords, `${loc(origin.label)} → ${loc(destination.title)}`, destination.id);
+          }, 160);
+        });
+
+        renderRouteCard();
+      }
+
+      /* ============================================================
+         11. ALERTS, EMERGENCY CALLS & WHATSAPP SHARE
+         ============================================================ */
+      function renderRestrictionsList() {
+        const list = document.getElementById('restrictions-list');
+        if (!list) return;
+        list.innerHTML = RESTRICTIONS_TIMELINE.map((item) => `
+          <li class="pl-gutter-lg relative">
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-danger" aria-hidden="true"></span>
+            <p class="font-label text-label-sm text-on-surface-muted tabular-nums">${loc(item.time)}</p>
+            <p class="font-title text-title-md text-on-surface mt-gutter-xs">${loc(item.title)}</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">${loc(item.desc)}</p>
+          </li>
+        `).join('');
+      }
+
+      function updateWhatsappLink() {
+        const waBtn = document.getElementById('btn-whatsapp-share');
+        if (!waBtn) return;
+        const shareUrl = window.location.href;
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(t('shareMessage') + shareUrl)}`;
+      }
+
+      function initAlertsTab() {
+        renderRestrictionsList();
+        updateWhatsappLink();
+
+        const sosLabels = {
+          police:    { en: 'Police (112)', ml: 'പോലീസ് (112)' },
+          ambulance: { en: 'Ambulance (108)', ml: 'ആംബുലൻസ് (108)' },
+          fire:      { en: 'Fire & Rescue (101)', ml: 'ഫയർ & റെസ്ക്യൂ (101)' },
+          helpline:  { en: "Women's Helpline (1091)", ml: 'വനിതാ ഹെൽപ്പ്‌ലൈൻ (1091)' }
+        };
+
+        document.querySelectorAll('.sos-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-sos-key');
+            const label = loc(sosLabels[key]) || 'Emergency';
+            showToast(t('toastDialing').replace('{name}', label), 'call', 2200);
+          });
+        });
+
+        document.getElementById('btn-copy-link').addEventListener('click', async () => {
+          const shareUrl = window.location.href;
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: t('shareTitle'),
+                text: t('shareShort'),
+                url: shareUrl
+              });
+              return;
+            } catch (e) {
+              if (e && e.name === 'AbortError') return;
+            }
+          }
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            showToast(t('toastCopied'), 'check_circle', 2400);
+          } catch (e) {
+            showToast(t('toastShareFallback'), 'chat', 2600);
+          }
+        });
+
+        document.getElementById('btn-view-zone-map').addEventListener('click', () => {
+          switchTab('map');
+          setTimeout(() => {
+            const restPill = document.querySelector('.filter-pill[data-filter="restrictions"]');
+            if (restPill) restPill.click();
+          }, 150);
+        });
+
+        document.getElementById('btn-transit-to-routes').addEventListener('click', () => {
+          switchTab('routes');
+        });
+      }
+
+      /* ============================================================
+         12. BOTTOM NAVIGATION TAB SWITCHER
+         ============================================================ */
+      function switchTab(target) {
+        const valid = ['map', 'transit', 'routes', 'alerts'];
+        if (!valid.includes(target)) target = 'map';
+
+        valid.forEach((id) => {
+          const panel = document.getElementById(`view-${id}`);
+          if (panel) {
+            if (id === target) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          }
+        });
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-nav-target') === target;
+          const icon = btn.querySelector('.nav-icon');
+          if (isCurrent) {
+            btn.setAttribute('aria-current', 'page');
+            btn.classList.remove('text-on-surface-muted');
+            btn.classList.add('text-accent');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            btn.removeAttribute('aria-current');
+            btn.classList.remove('text-accent');
+            btn.classList.add('text-on-surface-muted');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+
+        if (window.location.hash !== `#${target}`) {
+          history.replaceState(null, '', `#${target}`);
+        }
+
+        if (target === 'map' && map) {
+          requestAnimationFrame(() => map.invalidateSize({ animate: false }));
+          setTimeout(() => map.invalidateSize({ animate: false }), 120);
+        } else if (target === 'transit') {
+          renderTransitBoard();
+          updateCountdown();
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }
+
+      function initNavigation() {
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.getAttribute('data-nav-target'));
+          });
+        });
+
+        window.addEventListener('hashchange', () => {
+          const h = window.location.hash.replace('#', '');
+          if (['map', 'transit', 'routes', 'alerts'].includes(h)) {
+            switchTab(h);
+          }
+        });
+      }
+
+      /* ============================================================
+         13. BOOTSTRAP APP
+         ============================================================ */
+      document.addEventListener('DOMContentLoaded', () => {
+        initMap();
+        initFilters();
+        initRoutesTab();
+        initAlertsTab();
+        initLanguageToggles();
+        initNavigation();
+
+        // Apply saved language (or default 'en') across all UI elements
+        applyStaticTranslations();
+
+        // Start live timers
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        renderTransitBoard();
+        setInterval(renderTransitBoard, 30000);
+
+        const initialHash = window.location.hash.replace('#', '');
+        if (['map', 'transit', 'routes', 'alerts'].includes(initialHash)) {
+          switchTab(initialHash);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
