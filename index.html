@@ -332,9 +332,101 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       from { opacity: 0.35; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Full-Screen Welcome Splash Overlay */
+    #splash-overlay {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(229, 169, 60, 0.14) 0%, rgba(10, 10, 10, 0.88) 48%, rgba(10, 10, 10, 0.97) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 380ms ease-out, transform 380ms ease-out;
+    }
+    #splash-overlay.is-dismissed {
+      opacity: 0;
+      transform: scale(1.015);
+      pointer-events: none;
+    }
+    .splash-title-glow {
+      text-shadow: 0 0 28px rgba(229, 169, 60, 0.38), 0 0 10px rgba(229, 169, 60, 0.2);
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
+  <!-- ==================== FULL-SCREEN WELCOME SPLASH OVERLAY ==================== -->
+  <div id="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title" class="fixed inset-0 z-[2000] h-[100dvh] w-full overflow-hidden flex items-center justify-center">
+    <div class="w-full max-w-md h-full px-page-margin py-gutter-xl flex flex-col justify-between">
+      <!-- Top Bar: Event Live Pill + EN | മല Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container/80 border border-outline-variant">
+          <span class="w-2 h-2 rounded-full bg-live dot-pulse-live shrink-0" aria-hidden="true"></span>
+          <span class="font-label text-[11px] text-on-surface-muted whitespace-nowrap" data-i18n="splashDatePill">Fort Kochi · Dec 30 – Jan 1</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" data-lang="en" class="lang-btn is-active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ml" class="lang-btn" aria-pressed="false">മല</button>
+        </div>
+      </div>
+
+      <!-- Center Hero -->
+      <div class="flex flex-col items-center text-center gap-gutter-xl my-auto">
+        <div class="w-12 h-12 rounded-full bg-accent/12 border border-accent/40 flex items-center justify-center shadow-[0_0_24px_rgba(229,169,60,0.22)]">
+          <span class="material-symbols-outlined text-[24px] text-accent ember-pulse" aria-hidden="true">local_fire_department</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-sm">
+          <h1 id="splash-title" class="font-headline text-[30px] leading-[36px] font-semibold tracking-tight text-on-surface splash-title-glow" data-i18n="appTitle">Kochi Carnival 2026</h1>
+          <p class="font-body text-body-md text-accent/95 font-medium" data-i18n="splashSubtitle">Live Transit &amp; Command Center</p>
+        </div>
+
+        <!-- Synced Live Pappanji Countdown Box -->
+        <div class="w-full max-w-[320px] px-gutter-lg py-gutter-md rounded-md bg-surface-container/90 border border-accent/35 shadow-xl shadow-black/50 flex flex-col items-center gap-1.5">
+          <span class="inline-flex items-center gap-1.5 font-label text-[11px] uppercase tracking-wider text-on-surface-muted">
+            <span class="material-symbols-outlined text-[14px] text-accent ember-pulse" aria-hidden="true">local_fire_department</span>
+            <span data-i18n="countdownShortLabel">Pappanji Countdown</span>
+          </span>
+          <span id="splash-countdown-display" class="font-headline text-headline-lg text-accent tabular-nums tracking-tight leading-none" aria-live="polite">--d : --h : --m : --s</span>
+        </div>
+
+        <!-- Concise 3-Icon Feature Row -->
+        <div class="w-full max-w-[340px] grid grid-cols-3 gap-2 pt-1">
+          <div class="px-2 py-2.5 rounded bg-surface-container/75 border border-outline-variant flex flex-col items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">layers</span>
+            <span class="font-label text-[10.5px] leading-tight text-on-surface-muted text-center" data-i18n="splashFeatMap">Dark &amp; Satellite Map</span>
+          </div>
+          <div class="px-2 py-2.5 rounded bg-surface-container/75 border border-outline-variant flex flex-col items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">schedule</span>
+            <span class="font-label text-[10.5px] leading-tight text-on-surface-muted text-center" data-i18n="splashFeatCutoffs">Dec 31 Cut-offs</span>
+          </div>
+          <div class="px-2 py-2.5 rounded bg-surface-container/75 border border-outline-variant flex flex-col items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">local_parking</span>
+            <span class="font-label text-[10.5px] leading-tight text-on-surface-muted text-center" data-i18n="splashFeatParking">Save My Parking</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-col items-center gap-gutter-md pb-1">
+        <button id="btn-enter-map" type="button" class="w-full py-3.5 px-gutter-xl rounded bg-accent hover:bg-[#f0b74d] active:scale-[0.99] text-on-accent font-headline text-[15px] font-semibold tracking-tight shadow-[0_0_24px_rgba(229,169,60,0.28)] transition-all duration-state-change inline-flex items-center justify-center gap-2">
+          <span data-i18n="splashCta">Enter Live Map →</span>
+        </button>
+
+        <a href="https://ekmcity.in/parking" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container/80 border border-accent/45 hover:border-accent hover:bg-accent/10 text-accent font-label text-[12px] transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">local_parking</span>
+          <span data-i18n="liveParkingMapPill">Live Parking (Police)</span>
+          <span class="material-symbols-outlined text-[13px] shrink-0 opacity-85" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    try {
+      if (sessionStorage.getItem('kc2026_entered') === '1') {
+        var _s = document.getElementById('splash-overlay');
+        if (_s) { _s.hidden = true; _s.setAttribute('aria-hidden', 'true'); }
+      }
+    } catch (e) {}
+  </script>
+
   <div class="min-h-[100dvh] bg-surface text-on-surface flex flex-col relative max-w-md mx-auto overflow-x-hidden shadow-2xl shadow-black/80">
 
     <!-- ==================== SCREEN 1: LIVE INTERACTIVE MAP ==================== -->
@@ -913,6 +1005,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           layerDarkLabel: 'Switch to Dark map view',
           toastSatelliteOn: 'Satellite view enabled',
           toastDarkMapOn: 'Dark map view enabled',
+          splashDatePill: 'Fort Kochi · Dec 30 – Jan 1',
+          splashSubtitle: 'Live Transit & Command Center',
+          splashFeatMap: 'Dark / Satellite Map',
+          splashFeatCutoffs: 'Official Dec 31 Cut-offs',
+          splashFeatParking: 'Save My Parking',
+          splashCta: 'Enter Live Map →',
           disclaimerNote: 'Based on Ernakulam District Collector & Kochi Police advisories (subject to live crowd control).'
         },
         ml: {
@@ -1017,6 +1115,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           layerDarkLabel: 'ഡാർക്ക് മാപ്പ് വ്യൂവിലേക്ക് മാറുക',
           toastSatelliteOn: 'സാറ്റലൈറ്റ് വ്യൂ ഓണാക്കി',
           toastDarkMapOn: 'ഡാർക്ക് മാപ്പ് വ്യൂ ഓണാക്കി',
+          splashDatePill: 'ഫോർട്ട് കൊച്ചി · ഡിസം 30 – ജനു 1',
+          splashSubtitle: 'തത്സമയ യാത്രാ & ട്രാഫിക് ഗൈഡ്',
+          splashFeatMap: 'ഡാർക്ക് / സാറ്റലൈറ്റ് മാപ്പ്',
+          splashFeatCutoffs: 'ഡിസം 31 ഔദ്യോഗിക സമയം',
+          splashFeatParking: 'പാർക്കിംഗ് സേവ് ചെയ്യാം',
+          splashCta: 'മാപ്പ് തുറക്കൂ →',
           disclaimerNote: 'എറണാകുളം ജില്ലാ കളക്ടറുടെയും കൊച്ചി പോലീസിന്റെയും അറിയിപ്പുകൾ പ്രകാരം (തത്സമയ ജനത്തിരക്ക് നിയന്ത്രണങ്ങൾക്ക് വിധേയം).'
         }
       };
@@ -1626,6 +1730,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function updateCountdown() {
         const diff = PAPPANJI_TARGET_MS - Date.now();
         const mapDisp = document.getElementById('map-countdown-display');
+        const splashDisp = document.getElementById('splash-countdown-display');
         const gridEl = document.getElementById('countdown-grid');
         const doneEl = document.getElementById('countdown-done');
         const dEl = document.getElementById('cd-days');
@@ -1635,6 +1740,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         if (diff <= 0) {
           if (mapDisp) mapDisp.textContent = t('happyNewYear');
+          if (splashDisp) splashDisp.textContent = t('happyNewYear');
           if (gridEl) gridEl.hidden = true;
           if (doneEl) doneEl.hidden = false;
           return;
@@ -1646,9 +1752,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const mins = Math.floor((totalSecs % 3600) / 60);
         const secs = totalSecs % 60;
         const u = t('shortUnits');
+        const compactStr = `${pad2(days)}${u.d} : ${pad2(hours)}${u.h} : ${pad2(mins)}${u.m} : ${pad2(secs)}${u.s}`;
 
         if (mapDisp) {
-          mapDisp.textContent = `${pad2(days)}${u.d} : ${pad2(hours)}${u.h} : ${pad2(mins)}${u.m} : ${pad2(secs)}${u.s}`;
+          mapDisp.textContent = compactStr;
+        }
+        if (splashDisp) {
+          splashDisp.textContent = compactStr;
         }
         if (gridEl) gridEl.hidden = false;
         if (doneEl) doneEl.hidden = true;
@@ -2684,6 +2794,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       /* ============================================================
+         12B. WELCOME SPLASH OVERLAY (sessionStorage: kc2026_entered)
+         ============================================================ */
+      function initSplashOverlay() {
+        const overlay = document.getElementById('splash-overlay');
+        const enterBtn = document.getElementById('btn-enter-map');
+        if (!overlay) return;
+
+        try {
+          if (sessionStorage.getItem('kc2026_entered') === '1') {
+            overlay.hidden = true;
+            overlay.setAttribute('aria-hidden', 'true');
+            return;
+          }
+        } catch (e) { /* sessionStorage unavailable */ }
+
+        if (enterBtn) {
+          enterBtn.addEventListener('click', () => {
+            try {
+              sessionStorage.setItem('kc2026_entered', '1');
+            } catch (e) { /* ignore */ }
+            overlay.classList.add('is-dismissed');
+            overlay.setAttribute('aria-hidden', 'true');
+            if (map) {
+              requestAnimationFrame(() => map.invalidateSize({ animate: false }));
+            }
+            setTimeout(() => {
+              overlay.hidden = true;
+            }, 400);
+          });
+        }
+      }
+
+      /* ============================================================
          13. BOOTSTRAP APP
          ============================================================ */
       document.addEventListener('DOMContentLoaded', () => {
@@ -2693,6 +2836,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         initAlertsTab();
         initLanguageToggles();
         initNavigation();
+        initSplashOverlay();
 
         // Apply saved language (or default 'en') across all UI elements
         applyStaticTranslations();
