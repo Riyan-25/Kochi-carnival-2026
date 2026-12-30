@@ -222,6 +222,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) grayscale(35%);
+      transition: filter 180ms ease-out;
+    }
+
+    #map.is-satellite .leaflet-tile-pane {
+      filter: none;
     }
 
     .leaflet-control-attribution {
@@ -381,6 +386,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <span id="map-countdown-display" class="font-label text-[12px] font-semibold text-accent tabular-nums tracking-tight shrink-0" aria-live="polite">--d : --h : --m : --s</span>
         </button>
+
+        <!-- Compact Quick Link: Kochi Police Live Parking -->
+        <div class="flex items-center">
+          <a id="btn-map-live-parking" href="https://ekmcity.in/parking" target="_blank" rel="noopener noreferrer" class="pointer-events-auto glass-surface border border-accent/55 hover:border-accent hover:bg-accent/10 text-accent rounded-full px-2.5 py-1 inline-flex items-center gap-1.5 shadow-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">local_parking</span>
+            <span class="font-label text-[11px] font-medium whitespace-nowrap" data-i18n="liveParkingMapPill">Live Parking (Police)</span>
+            <span class="material-symbols-outlined text-[12px] shrink-0 opacity-85" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
       </header>
 
       <!-- Spacer to push controls & bottom sheet down cleanly -->
@@ -408,6 +422,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
           <button id="btn-recenter" type="button" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface hover:border-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Recenter on Fort Kochi">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">home_pin</span>
+          </button>
+          <button id="btn-layer-toggle" type="button" aria-pressed="false" class="w-10 h-10 rounded-full glass-surface border border-outline-variant text-on-surface hover:border-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Switch to Satellite view" title="Switch to Satellite view">
+            <span id="layer-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
           </button>
           <button id="btn-locate-me" type="button" class="w-10 h-10 rounded-full glass-surface border border-accent/70 text-accent hover:bg-accent hover:text-on-accent flex items-center justify-center shadow-lg transition-colors duration-state-change" aria-label="Locate Me" title="Locate Me (GPS)">
             <span id="locate-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">my_location</span>
@@ -891,6 +908,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toastCarCleared: 'Saved parking pin cleared.',
           toastCarFound: 'Showing your parked car.',
           toastCarNeedGps: 'Allow GPS access to save your parking spot.',
+          liveParkingMapPill: 'Live Parking (Police)',
+          layerSatelliteLabel: 'Switch to Satellite view',
+          layerDarkLabel: 'Switch to Dark map view',
+          toastSatelliteOn: 'Satellite view enabled',
+          toastDarkMapOn: 'Dark map view enabled',
           disclaimerNote: 'Based on Ernakulam District Collector & Kochi Police advisories (subject to live crowd control).'
         },
         ml: {
@@ -990,6 +1012,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toastCarCleared: 'പാർക്കിംഗ് പിൻ നീക്കം ചെയ്തു.',
           toastCarFound: 'നിങ്ങളുടെ പാർക്ക് ചെയ്ത കാർ കാണിക്കുന്നു.',
           toastCarNeedGps: 'പാർക്കിംഗ് സേവ് ചെയ്യാൻ GPS അനുമതി നൽകുക.',
+          liveParkingMapPill: 'ലൈവ് പാർക്കിംഗ് (പോലീസ്)',
+          layerSatelliteLabel: 'സാറ്റലൈറ്റ് വ്യൂവിലേക്ക് മാറുക',
+          layerDarkLabel: 'ഡാർക്ക് മാപ്പ് വ്യൂവിലേക്ക് മാറുക',
+          toastSatelliteOn: 'സാറ്റലൈറ്റ് വ്യൂ ഓണാക്കി',
+          toastDarkMapOn: 'ഡാർക്ക് മാപ്പ് വ്യൂ ഓണാക്കി',
           disclaimerNote: 'എറണാകുളം ജില്ലാ കളക്ടറുടെയും കൊച്ചി പോലീസിന്റെയും അറിയിപ്പുകൾ പ്രകാരം (തത്സമയ ജനത്തിരക്ക് നിയന്ത്രണങ്ങൾക്ക് വിധേയം).'
         }
       };
@@ -1490,6 +1517,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
          2. GLOBAL STATE & HELPERS
          ============================================================ */
       let map = null;
+      let osmTileLayer = null;
+      let satelliteTileLayer = null;
+      let isSatelliteView = false;
       let markersLayer = null;
       let noVehiclePolygon = null;
       let routingControl = null;
@@ -1668,8 +1698,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         updateWhatsappLink();
 
         // Re-render dynamic views
-        // Refresh parking toggle button label/state & active route bottom-sheet distance
+        // Refresh parking toggle button label/state, layer toggle label & active route bottom-sheet distance
         updateParkingToggleUI();
+        updateLayerToggleUI();
         renderSavedCarMarker();
         if (selectedLandmark) {
           if (selectedLandmark.isSavedCar) {
@@ -1740,10 +1771,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         // OpenStreetMap Free Tiles (dark-inverted via CSS on .leaflet-tile-pane)
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        osmTileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
           maxZoom: 19
         }).addTo(map);
+
+        // Esri World Imagery Satellite Layer (natural colors via #map.is-satellite CSS override)
+        satelliteTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+          maxNativeZoom: 18,
+          maxZoom: 19
+        });
 
         // Translucent Red No-Vehicle Zone Polygon
         noVehiclePolygon = L.polygon(NO_VEHICLE_ZONE_COORDS, {
@@ -1769,6 +1807,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         renderMarkers();
         renderSavedCarMarker();
         updateParkingToggleUI();
+        updateLayerToggleUI();
         selectLandmark(LANDMARKS[0], false);
 
         // Map Controls
@@ -1778,6 +1817,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           map.flyTo(FORT_KOCHI_CENTER, 15, { duration: 0.65 });
           showToast(t('toastCentered'), 'home_pin', 1800);
         });
+        document.getElementById('btn-layer-toggle').addEventListener('click', toggleMapLayer);
         document.getElementById('btn-locate-me').addEventListener('click', locateUser);
         document.getElementById('btn-parking-pin').addEventListener('click', handleParkingPinToggle);
         document.getElementById('btn-clear-parking').addEventListener('click', clearSavedParking);
@@ -1806,6 +1846,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             showToast(t('toastFallbackRoute').replace('{name}', fallbackName), 'my_location', 3600);
           }
         });
+      }
+
+      function updateLayerToggleUI() {
+        const btn = document.getElementById('btn-layer-toggle');
+        const icon = document.getElementById('layer-toggle-icon');
+        if (!btn || !icon) return;
+        const label = isSatelliteView ? t('layerDarkLabel') : t('layerSatelliteLabel');
+        btn.setAttribute('aria-pressed', String(isSatelliteView));
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        if (isSatelliteView) {
+          btn.classList.remove('border-outline-variant', 'text-on-surface');
+          btn.classList.add('border-accent', 'text-accent', 'bg-accent/15');
+          icon.textContent = 'map';
+        } else {
+          btn.classList.remove('border-accent', 'text-accent', 'bg-accent/15');
+          btn.classList.add('border-outline-variant', 'text-on-surface');
+          icon.textContent = 'layers';
+        }
+      }
+
+      function toggleMapLayer() {
+        if (!map || !osmTileLayer || !satelliteTileLayer) return;
+        isSatelliteView = !isSatelliteView;
+        const mapEl = document.getElementById('map');
+        if (isSatelliteView) {
+          if (map.hasLayer(osmTileLayer)) map.removeLayer(osmTileLayer);
+          satelliteTileLayer.addTo(map);
+          if (mapEl) mapEl.classList.add('is-satellite');
+          showToast(t('toastSatelliteOn'), 'satellite_alt', 2000);
+        } else {
+          if (map.hasLayer(satelliteTileLayer)) map.removeLayer(satelliteTileLayer);
+          osmTileLayer.addTo(map);
+          if (mapEl) mapEl.classList.remove('is-satellite');
+          showToast(t('toastDarkMapOn'), 'map', 2000);
+        }
+        updateLayerToggleUI();
       }
 
       function buildMarkerIcon(landmark, isSelected) {
