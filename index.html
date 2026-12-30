@@ -418,27 +418,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <!-- Glassmorphic Bottom Sheet Card -->
+        <!-- Glassmorphic Bottom Sheet Card -->
       <div class="relative z-[1001] px-page-margin pb-[84px] pointer-events-none">
-        <article id="map-sheet-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="pointer-events-auto p-gutter-xl rounded-md glass-surface border border-outline-variant shadow-2xl shadow-black/80 flex items-center justify-between gap-gutter-md">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-gutter-sm flex-wrap">
-              <span id="sheet-badge" class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-accent/15 text-accent border border-accent/30">Event</span>
-              <span id="sheet-distance" class="font-body text-label-sm text-on-surface-muted tabular-nums truncate">0.2 km from center</span>
+        <article id="map-sheet-card" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="pointer-events-auto p-gutter-xl rounded-md glass-surface border border-outline-variant shadow-2xl shadow-black/80 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span id="sheet-badge" class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-accent/15 text-accent border border-accent/30">Event</span>
+                <span id="sheet-distance" class="font-body text-label-sm text-on-surface-muted tabular-nums truncate">0.2 km from center</span>
+              </div>
+              <h2 id="sheet-title" class="font-title text-title-md text-on-surface mt-1.5 truncate">Parade Ground</h2>
+              <p id="sheet-desc" class="font-body text-body-sm text-on-surface-muted mt-0.5 line-clamp-2">Main Pappanji burning arena &amp; carnival finale.</p>
             </div>
-            <h2 id="sheet-title" class="font-title text-title-md text-on-surface mt-1.5 truncate">Parade Ground</h2>
-            <p id="sheet-desc" class="font-body text-body-sm text-on-surface-muted mt-0.5 line-clamp-2">Main Pappanji burning arena &amp; carnival finale.</p>
+            <div class="shrink-0 flex flex-col items-end gap-1.5">
+              <button id="btn-navigate" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-md rounded bg-accent hover:bg-[#f0b74d] text-on-accent font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">navigation</span>
+                <span id="btn-navigate-label" data-i18n="btnNavigate">Navigate</span>
+              </button>
+              <button id="btn-clear-parking" hidden type="button" class="text-[11px] font-medium text-on-surface-muted hover:text-danger transition-colors duration-state-change inline-flex items-center gap-0.5 px-1">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">delete_outline</span>
+                <span data-i18n="btnClearParking">Clear Pin</span>
+              </button>
+            </div>
           </div>
-          <div class="shrink-0 flex flex-col items-end gap-1.5">
-            <button id="btn-navigate" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-md rounded bg-accent hover:bg-[#f0b74d] text-on-accent font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-1.5 whitespace-nowrap">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">navigation</span>
-              <span id="btn-navigate-label" data-i18n="btnNavigate">Navigate</span>
-            </button>
-            <button id="btn-clear-parking" hidden type="button" class="text-[11px] font-medium text-on-surface-muted hover:text-danger transition-colors duration-state-change inline-flex items-center gap-0.5 px-1">
-              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">delete_outline</span>
-              <span data-i18n="btnClearParking">Clear Pin</span>
-            </button>
-          </div>
+          <a id="sheet-live-parking-link" hidden href="https://ekmcity.in/parking" target="_blank" rel="noopener noreferrer" class="w-full px-gutter-md py-2 rounded border border-accent/60 bg-surface/60 hover:border-accent hover:bg-accent/10 text-accent font-label text-label-sm transition-colors duration-state-change inline-flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">local_parking</span>
+              <span class="truncate" data-i18n="liveParkingBtn">Live Parking Status (Kochi Police)</span>
+            </span>
+            <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">open_in_new</span>
+          </a>
         </article>
       </div>
     </section>
@@ -504,19 +513,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Dynamically populated by Live Transit Engine using new Date() -->
         </section>
 
-        <!-- NYE Extended Hours & Carnival Advisory Card -->
+        <!-- NYE Extended Hours & Official Dec 31 Advisory Card -->
         <article id="nye-note-card" class="p-gutter-xl rounded-md bg-surface-container border border-accent/40 flex items-start gap-gutter-md">
           <span class="material-symbols-outlined text-headline-md text-accent shrink-0 mt-0.5" aria-hidden="true">celebration</span>
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="font-title text-title-md text-on-surface" data-i18n="nyeTitle">NYE Extended Hours (Dec 31 – Jan 1)</h2>
+              <h2 class="font-title text-title-md text-on-surface" data-i18n="nyeTitle">Official Dec 31 Advisory (Dec 31 – Jan 1)</h2>
               <span id="nye-active-pill" hidden class="px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider bg-accent text-on-accent" data-i18n="nyeActive">Active Now</span>
             </div>
             <p class="font-body text-body-sm text-on-surface-muted mt-1 leading-relaxed" data-i18n="nyeBody">
-              Kochi Metro runs until 02:00 AM (last train from Aluva/SN Junction). Water Metro &amp; Ro-Ro operate extended midnight-to-02:00 AM special trips between High Court, Vypeen &amp; Fort Kochi. Special KSRTC feeders run from Vyttila &amp; South until 02:00 AM.
+              Kochi Metro runs extended service until 2:00 AM. Ro-Ro / Jankar: vehicles into Fort Kochi close at 4:00 PM; passenger service until 7:00 PM; return trips OUT of Fort Kochi operate until 4:00 AM. Water Metro &amp; boat jetties stop at 7:00 PM on Dec 31 (Fort Kochi &amp; Mattancherry jetties close at 7:00 PM; Mattancherry Jetty reopens at 12:00 AM midnight).
             </p>
           </div>
         </article>
+
+        <!-- Official Kochi Police Real-Time Parking Status -->
+        <a href="https://ekmcity.in/parking" target="_blank" rel="noopener noreferrer" class="w-full p-gutter-lg rounded-md bg-surface-container border border-accent/60 hover:border-accent hover:bg-accent/10 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-9 h-9 rounded-full border border-accent/50 bg-accent/10 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">local_parking</span>
+            </span>
+            <div class="text-left min-w-0">
+              <p class="font-title text-title-md text-accent" data-i18n="liveParkingBtn">Live Parking Status (Kochi Police)</p>
+              <p class="font-body text-body-sm text-on-surface-muted truncate" data-i18n="liveParkingSub">ekmcity.in/parking · Real-time slot updates</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-accent shrink-0" aria-hidden="true">open_in_new</span>
+        </a>
 
         <!-- Quick Jump to Routes -->
         <button id="btn-transit-to-routes" type="button" class="w-full p-gutter-lg rounded-md bg-surface-container border border-outline-variant hover:border-accent flex items-center justify-between transition-colors duration-state-change">
@@ -533,7 +556,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Minimal Bilingual Disclaimer Note -->
         <aside class="px-gutter-lg py-gutter-md rounded border border-[#262626] bg-[#141414] flex items-start gap-2.5">
           <span class="material-symbols-outlined text-[15px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">info</span>
-          <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.</p>
+          <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Based on Ernakulam District Collector &amp; Kochi Police advisories (subject to live crowd control).</p>
         </aside>
       </main>
     </section>
@@ -635,10 +658,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </ol>
           </article>
 
+          <!-- Official Kochi Police Real-Time Parking Status -->
+          <a href="https://ekmcity.in/parking" target="_blank" rel="noopener noreferrer" class="mt-gutter-md w-full p-gutter-lg rounded-md bg-surface-container border border-accent/60 hover:border-accent hover:bg-accent/10 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-9 h-9 rounded-full border border-accent/50 bg-accent/10 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">local_parking</span>
+              </span>
+              <div class="text-left min-w-0">
+                <p class="font-title text-title-md text-accent" data-i18n="liveParkingBtn">Live Parking Status (Kochi Police)</p>
+                <p class="font-body text-body-sm text-on-surface-muted truncate" data-i18n="liveParkingSub">ekmcity.in/parking · Real-time slot updates</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-accent shrink-0" aria-hidden="true">open_in_new</span>
+          </a>
+
           <!-- Minimal Bilingual Disclaimer Note -->
           <aside class="mt-gutter-md px-gutter-lg py-gutter-md rounded border border-[#262626] bg-[#141414] flex items-start gap-2.5">
             <span class="material-symbols-outlined text-[15px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">info</span>
-            <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.</p>
+            <p class="font-body text-[12px] leading-relaxed text-on-surface-muted" data-i18n="disclaimerNote">Based on Ernakulam District Collector &amp; Kochi Police advisories (subject to live crowd control).</p>
           </aside>
         </section>
 
@@ -784,15 +821,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           happyNewYearSub: 'Fort Kochi Carnival welcomes 2027',
           transitTitle: 'Transit',
           transitSubtitle: 'Kochi Carnival 2026 · Live schedules',
-          nyeTitle: 'NYE Extended Hours (Dec 31 – Jan 1)',
+          nyeTitle: 'Official Dec 31 Advisory (Dec 31 – Jan 1)',
           nyeActive: 'Active Now',
-          nyeBody: 'Kochi Metro runs until 02:00 AM (last train from Aluva/SN Junction). Water Metro & Ro-Ro operate extended midnight-to-02:00 AM special trips between High Court, Vypeen & Fort Kochi. Special KSRTC feeders run from Vyttila & South until 02:00 AM.',
+          nyeBody: 'Kochi Metro runs extended service until 2:00 AM. Ro-Ro / Jankar: vehicles into Fort Kochi close at 4:00 PM; passenger service until 7:00 PM; return trips OUT of Fort Kochi operate until 4:00 AM. Water Metro & boat jetties stop at 7:00 PM on Dec 31 (Fort Kochi & Mattancherry jetties close at 7:00 PM; Mattancherry Jetty reopens at 12:00 AM midnight).',
+          liveParkingBtn: 'Live Parking Status (Kochi Police)',
+          liveParkingSub: 'ekmcity.in/parking · Real-time slot updates',
           transitCtaTitle: 'Not sure which to take?',
           transitCtaSub: 'Open Smart Route Finder',
           statusLive: 'Live',
           statusClosing: 'Closing',
           statusOpens: 'Opens',
-          extNye: 'NYE Ext.',
+          statusReturnOnly: 'Out Only',
+          statusMattancherryOpen: 'Mattancherry Open',
+          statusReopensMidnight: 'Reopens 12:00 AM',
+          extNye: 'Dec 31 Adv.',
           extCarnival: 'Carnival Ext.',
           routesTitle: 'Easiest Way to Reach',
           routesSubtitle: 'To Fort Kochi Parade Ground',
@@ -849,7 +891,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toastCarCleared: 'Saved parking pin cleared.',
           toastCarFound: 'Showing your parked car.',
           toastCarNeedGps: 'Allow GPS access to save your parking spot.',
-          disclaimerNote: 'Note: Displayed schedules and traffic restrictions are approximate/typical timings. Actual hours may vary based on live Kochi Police, KMRL, and Water Metro advisories—please verify at terminals.'
+          disclaimerNote: 'Based on Ernakulam District Collector & Kochi Police advisories (subject to live crowd control).'
         },
         ml: {
           pageTitle: 'കൊച്ചി കാർണിവൽ 2026 — ലൈവ് യാത്ര & കമാൻഡ് സെന്റർ',
@@ -878,15 +920,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           happyNewYearSub: 'ഫോർട്ട് കൊച്ചി കാർണിവൽ 2027-നെ വരവേൽക്കുന്നു',
           transitTitle: 'യാത്രാ സമയങ്ങൾ',
           transitSubtitle: 'കൊച്ചി കാർണിവൽ 2026 · ലൈവ് വിവരങ്ങൾ',
-          nyeTitle: 'പുതുവത്സര അധിക സമയം (ഡിസം 31 – ജനു 1)',
+          nyeTitle: 'ഡിസം 31 ഔദ്യോഗിക അറിയിപ്പ് (ഡിസം 31 – ജനു 1)',
           nyeActive: 'സജീവം',
-          nyeBody: 'കൊച്ചി മെട്രോ പുലർച്ചെ 02:00 വരെ സർവീസ് നടത്തും (ആലുവ / എസ്.എൻ ജംഗ്ഷൻ). വാട്ടർ മെട്രോയും റോ-റോ ഫെറിയും ഹൈക്കോടതി, വൈപ്പിൻ, ഫോർട്ട് കൊച്ചി റൂട്ടുകളിൽ പുലർച്ചെ 02:00 വരെ പ്രത്യേക സർവീസുകൾ നടത്തും. വൈറ്റില, സൗത്ത് എന്നിവിടങ്ങളിൽ നിന്ന് KSRTC ഫീഡർ ബസുകളും ലഭ്യമാണ്.',
+          nyeBody: 'കൊച്ചി മെട്രോ പുലർച്ചെ 2:00 വരെ സർവീസ് നടത്തും. റോ-റോ / ജങ്കാർ: ഫോർട്ട് കൊച്ചിയിലേക്കുള്ള വാഹന പ്രവേശനം വൈകിട്ട് 4:00-ന് നിർത്തും; യാത്രാ സർവീസ് 7:00 വരെ; ഫോർട്ട് കൊച്ചിയിൽ നിന്ന് പുറത്തേക്കുള്ള മടക്ക സർവീസ് പുലർച്ചെ 4:00 വരെ. വാട്ടർ മെട്രോയും ബോട്ട് ജെട്ടികളും ഡിസം 31-ന് വൈകിട്ട് 7:00-ന് അവസാനിക്കും (ഫോർട്ട് കൊച്ചി, മട്ടാഞ്ചേരി ജെട്ടികൾ 7:00-ന് അടയ്ക്കും; മട്ടാഞ്ചേരി ജെട്ടി അർദ്ധരാത്രി 12:00-ന് വീണ്ടും തുറക്കും).',
+          liveParkingBtn: 'തത്സമയ പാർക്കിംഗ് വിവരം (കൊച്ചി പോലീസ്)',
+          liveParkingSub: 'ekmcity.in/parking · തത്സമയ ഒഴിവുകൾ അറിയുക',
           transitCtaTitle: 'ഏത് വഴി പോകണമെന്ന് സംശയമുണ്ടോ?',
           transitCtaSub: 'സ്മാർട്ട് റൂട്ട് ഫൈൻഡർ തുറക്കുക',
           statusLive: 'സജീവം',
           statusClosing: 'അവസാനിക്കുന്നു',
           statusOpens: 'തുറക്കുന്നത്',
-          extNye: 'NYE സ്പെഷ്യൽ',
+          statusReturnOnly: 'മടക്കം മാത്രം',
+          statusMattancherryOpen: 'മട്ടാഞ്ചേരി സജീവം',
+          statusReopensMidnight: 'തുറക്കുന്നത് 12:00 AM',
+          extNye: 'ഡിസം 31 അറിയിപ്പ്',
           extCarnival: 'കാർണിവൽ അധികം',
           routesTitle: 'എത്താനുള്ള എളുപ്പവഴി',
           routesSubtitle: 'ഫോർട്ട് കൊച്ചി പരേഡ് ഗ്രൗണ്ടിലേക്ക്',
@@ -943,7 +990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           toastCarCleared: 'പാർക്കിംഗ് പിൻ നീക്കം ചെയ്തു.',
           toastCarFound: 'നിങ്ങളുടെ പാർക്ക് ചെയ്ത കാർ കാണിക്കുന്നു.',
           toastCarNeedGps: 'പാർക്കിംഗ് സേവ് ചെയ്യാൻ GPS അനുമതി നൽകുക.',
-          disclaimerNote: 'ശ്രദ്ധിക്കുക: കാണിച്ചിരിക്കുന്ന സമയങ്ങളും ഗതാഗത നിയന്ത്രണങ്ങളും ഏകദേശ കണക്കുകളാണ്. കൊച്ചി പോലീസ്, മെട്രോ, വാട്ടർ മെട്രോ എന്നിവയുടെ തത്സമയ നിർദ്ദേശങ്ങൾക്കനുസരിച്ച് സമയങ്ങളിൽ മാറ്റം വരാം—ദയവായി ടെർമിനലുകളിൽ നിന്ന് ഉറപ്പാക്കുക.'
+          disclaimerNote: 'എറണാകുളം ജില്ലാ കളക്ടറുടെയും കൊച്ചി പോലീസിന്റെയും അറിയിപ്പുകൾ പ്രകാരം (തത്സമയ ജനത്തിരക്ക് നിയന്ത്രണങ്ങൾക്ക് വിധേയം).'
         }
       };
 
@@ -1010,8 +1057,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           icon: 'directions_boat',
           coords: [9.96834, 76.24314],
           desc: {
-            en: 'Direct AC electric ferry to High Court (~20 min). Best way to beat traffic.',
-            ml: 'ഹൈക്കോടതിയിലേക്ക് എസി ഇലക്ട്രിക് ബോട്ട് (~20 മിനിറ്റ്). ഗതാഗതക്കുരുക്ക് ഒഴിവാക്കാം.'
+            en: 'Electric ferry to High Court. Stops at 7:00 PM on Dec 31 (Mattancherry Jetty reopens 12:00 AM).',
+            ml: 'ഹൈക്കോടതിയിലേക്ക് എസി ഇലക്ട്രിക് ബോട്ട്. ഡിസം 31-ന് 7:00 PM-ന് അവസാനിക്കും (മട്ടാഞ്ചേരി 12:00 AM-ന് തുറക്കും).'
           }
         },
         {
@@ -1043,8 +1090,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           icon: 'sailing',
           coords: [9.97010, 76.24430],
           desc: {
-            en: 'Roll-on/Roll-off passenger & vehicle ferry crossing to Vypeen Island.',
-            ml: 'വൈപ്പിനിലേക്ക് യാത്രക്കാരെയും വാഹനങ്ങളെയും കയറ്റുന്ന റോ-റോ ഫെറി.'
+            en: 'Dec 31: Vehicles in close 4:00 PM; passengers until 7:00 PM; return trips OUT until 4:00 AM.',
+            ml: 'ഡിസം 31: വാഹനങ്ങൾ അകത്തേക്ക് 4:00 PM വരെ; യാത്രക്കാർ 7:00 PM വരെ; മടക്കയാത്ര പുലർച്ചെ 4:00 വരെ.'
           }
         },
         {
@@ -1113,8 +1160,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           icon: 'block',
           coords: [9.96480, 76.23920],
           desc: {
-            en: 'No-Vehicle Zone from 4:00 PM daily (Calvathy to Veli). Pedestrian only.',
-            ml: 'ദിവസവും വൈകിട്ട് 4:00 മുതൽ വാഹന നിരോധനം (കൽവത്തി – വെളി). കാൽനട മാത്രം.'
+            en: 'No continuous restriction until Dec 30 (only if ~20 parking centers fill). Dec 31 evening: outside 4-wheelers diverted at BOT Bridge; residents exempt.',
+            ml: 'ഡിസം 30 വരെ തുടർച്ചയായ നിയന്ത്രണമില്ല (~20 പാർക്കിംഗ് നിറഞ്ഞാൽ മാത്രം). ഡിസം 31 വൈകിട്ട് BOT പാലത്തിൽ തിരിച്ചുവിടും; പ്രദേശവാസികൾക്ക് ഇളവ്.'
           }
         },
         {
@@ -1237,8 +1284,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             duration: { en: '~35 min', ml: '~35 മിനിറ്റ്' },
             cost: { en: '₹40 est.', ml: 'ഏകദേശം ₹40' },
             tip: {
-              en: 'Direct KSRTC carnival shuttle buses also run from Vyttila Mobility Hub till late night.',
-              ml: 'വൈറ്റില ഹബ്ബിൽ നിന്ന് രാത്രി വൈകിയും നേരിട്ടുള്ള KSRTC കാർണിവൽ ബസുകൾ ലഭ്യമാണ്.'
+              en: 'KSRTC & private shuttle buses link parking zones if 4-wheelers are diverted at BOT Bridge on Dec 31 evening. Water Metro stops at 7:00 PM on Dec 31.',
+              ml: 'ഡിസം 31 വൈകിട്ട് BOT പാലത്തിൽ തിരിച്ചുവിടൽ ഉണ്ടായാൽ പാർക്കിംഗ് കേന്ദ്രങ്ങളിൽ നിന്ന് KSRTC/സ്വകാര്യ ഷട്ടിൽ ബസുകൾ. വാട്ടർ മെട്രോ 7:00 PM-ന് അവസാനിക്കും.'
             },
             steps: [
               { icon: 'directions_bus', title: { en: 'KSRTC Shuttle / Feeder to South', ml: 'സൗത്തിലേക്ക് KSRTC ഷട്ടിൽ / മെട്രോ' }, sub: { en: 'Or Metro Vyttila → Ernakulam South · 12 min', ml: 'അല്ലെങ്കിൽ വൈറ്റില → സൗത്ത് മെട്രോ · 12 മിനിറ്റ്' } },
@@ -1299,8 +1346,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             duration: { en: '~15 min', ml: '~15 മിനിറ്റ്' },
             cost: { en: '₹20 est.', ml: 'ഏകദേശം ₹20' },
             tip: {
-              en: 'Quickest access of all! Both Water Metro and Ro-Ro operate extended NYE trips.',
-              ml: 'ഏറ്റവും എളുപ്പമുള്ള വഴി! വാട്ടർ മെട്രോയും റോ-റോയും പുലർച്ചെ വരെ ഓടും.'
+              en: 'On Dec 31, Water Metro & boat jetties stop at 7:00 PM. Ro-Ro vehicles in close at 4:00 PM; passengers until 7:00 PM; return trips OUT run until 4:00 AM.',
+              ml: 'ഡിസം 31-ന് വാട്ടർ മെട്രോയും ജെട്ടികളും 7:00 PM-ന് നിർത്തും. റോ-റോ വാഹനങ്ങൾ അകത്തേക്ക് 4:00 PM വരെ; യാത്രക്കാർ 7:00 PM വരെ; മടക്കം പുലർച്ചെ 4:00 വരെ.'
             },
             steps: [
               { icon: 'directions_boat', title: { en: 'Water Metro / Ro-Ro from Vypeen', ml: 'വൈപ്പിനിൽ നിന്ന് വാട്ടർ മെട്രോ / റോ-റോ' }, sub: { en: 'Cross-channel to Fort Kochi Jetty · 10 min', ml: 'ഫോർട്ട് കൊച്ചി ജെട്ടിയിലേക്ക് · 10 മിനിറ്റ്' } },
@@ -1311,8 +1358,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             duration: { en: '~28 min', ml: '~28 മിനിറ്റ്' },
             cost: { en: 'Ro-Ro Ferry · Wait varies', ml: 'റോ-റോ ഫെറി · കാത്തിരിപ്പ് ഉണ്ടാകാം' },
             tip: {
-              en: 'Leave your car/bike at Vypeen Jetty parking on Dec 31 to avoid long Ro-Ro queues.',
-              ml: 'ഡിസം 31-ന് റോ-റോ ക്യൂ ഒഴിവാക്കാൻ വാഹനം വൈപ്പിൻ ജെട്ടിയിൽ പാർക്ക് ചെയ്യുക.'
+              en: 'On Dec 31, Ro-Ro vehicles into Fort Kochi close at 4:00 PM. Park at Vypeen Jetty; return trips OUT operate until 4:00 AM.',
+              ml: 'ഡിസം 31-ന് ഫോർട്ട് കൊച്ചിയിലേക്കുള്ള റോ-റോ വാഹനങ്ങൾ 4:00 PM-ന് നിർത്തും. മടക്ക സർവീസ് പുലർച്ചെ 4:00 വരെ.'
             },
             steps: [
               { icon: 'directions_car', title: { en: 'Drive to Vypeen Ro-Ro Terminal', ml: 'വൈപ്പിൻ റോ-റോ ടെർമിനലിലേക്ക്' }, sub: { en: 'Expect queue 5 PM–11 PM · 12 min', ml: '5 PM–11 PM തിരക്കുണ്ടാകും · 12 മിനിറ്റ്' } },
@@ -1335,40 +1382,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           nyeOpen: 6 * 60,
           nyeClose: 26 * 60,
           nyeLabel: '06:00 – 02:00',
-          freqNote: { en: 'Every 7–10 min', ml: '7–10 മിനിറ്റിലൊരിക്കൽ' }
+          freqNote: { en: 'Every 7–10 min', ml: '7–10 മിനിറ്റിലൊരിക്കൽ' },
+          advisoryNote: {
+            en: 'Dec 31: Extended service until 2:00 AM',
+            ml: 'ഡിസം 31: പുലർച്ചെ 2:00 വരെ അധിക സർവീസ്'
+          }
         },
         {
           id: 'water-metro',
-          name: { en: 'Water Metro', ml: 'വാട്ടർ മെട്രോ' },
-          route: { en: 'High Court – Fort Kochi / Vypeen', ml: 'ഹൈക്കോടതി – ഫോർട്ട് കൊച്ചി / വൈപ്പിൻ' },
+          name: { en: 'Water Metro & Boat Jetties', ml: 'വാട്ടർ മെട്രോ & ബോട്ട് ജെട്ടികൾ' },
+          route: { en: 'High Court – Fort Kochi / Mattancherry', ml: 'ഹൈക്കോടതി – ഫോർട്ട് കൊച്ചി / മട്ടാഞ്ചേരി' },
           icon: 'directions_boat',
           regularOpen: 7 * 60,
           regularClose: 20 * 60 + 30,
           regularLabel: '07:00 – 20:30',
-          carnivalClose: 23 * 60 + 30,
-          carnivalLabel: '07:00 – 23:30',
           nyeOpen: 7 * 60,
-          nyeClose: 26 * 60,
-          nyeLabel: '07:00 – 02:00',
-          freqNote: { en: 'Every 15–20 min', ml: '15–20 മിനിറ്റിലൊരിക്കൽ' }
+          nyeClose: 19 * 60,
+          nyeLabel: '07:00 – 19:00',
+          freqNote: { en: 'Every 15–20 min (Dec 31: stops 7:00 PM)', ml: '15–20 മിനിറ്റിലൊരിക്കൽ (ഡിസം 31: 7:00 PM വരെ)' },
+          advisoryNote: {
+            en: 'Dec 31: Fort Kochi & Mattancherry jetties close at 7:00 PM; Mattancherry Jetty reopens at 12:00 AM midnight.',
+            ml: 'ഡിസം 31: ഫോർട്ട് കൊച്ചി, മട്ടാഞ്ചേരി ജെട്ടികൾ 7:00 PM-ന് അടയ്ക്കും; മട്ടാഞ്ചേരി ജെട്ടി അർദ്ധരാത്രി 12:00-ന് വീണ്ടും തുറക്കും.'
+          }
         },
         {
           id: 'roro-ferry',
-          name: { en: 'Ro-Ro Ferry', ml: 'റോ-റോ ഫെറി' },
+          name: { en: 'Ro-Ro / Jankar Ferry', ml: 'റോ-റോ / ജങ്കാർ ഫെറി' },
           route: { en: 'Fort Kochi – Vypeen', ml: 'ഫോർട്ട് കൊച്ചി – വൈപ്പിൻ' },
           icon: 'sailing',
           regularOpen: 6 * 60,
           regularClose: 22 * 60,
           regularLabel: '06:00 – 22:00',
           nyeOpen: 6 * 60,
-          nyeClose: 26 * 60,
-          nyeLabel: '06:00 – 02:00',
-          freqNote: { en: 'Continuous shuttle', ml: 'തുടർച്ചയായ സർവീസ്' }
+          nyeClose: 28 * 60,
+          nyeLabel: 'In 16:00 · Out 04:00',
+          freqNote: { en: 'Continuous shuttle', ml: 'തുടർച്ചയായ സർവീസ്' },
+          advisoryNote: {
+            en: 'Dec 31: Vehicles into Fort Kochi close at 4:00 PM · Passengers until 7:00 PM · Return trips OUT until 4:00 AM.',
+            ml: 'ഡിസം 31: വാഹനങ്ങൾ അകത്തേക്ക് 4:00 PM വരെ · യാത്രക്കാർ 7:00 PM വരെ · മടക്ക സർവീസ് (പുറത്തേക്ക്) പുലർച്ചെ 4:00 വരെ.'
+          }
         },
         {
           id: 'ksrtc-bus',
-          name: { en: 'KSRTC & City Buses', ml: 'KSRTC & സിറ്റി ബസുകൾ' },
-          route: { en: 'Vyttila / South – Fort Kochi', ml: 'വൈറ്റില / സൗത്ത് – ഫോർട്ട് കൊച്ചി' },
+          name: { en: 'KSRTC & Shuttle Buses', ml: 'KSRTC & ഷട്ടിൽ ബസുകൾ' },
+          route: { en: 'Parking Zones / Vyttila – Fort Kochi', ml: 'പാർക്കിംഗ് മേഖലകൾ / വൈറ്റില – ഫോർട്ട് കൊച്ചി' },
           icon: 'directions_bus',
           regularOpen: 5 * 60 + 30,
           regularClose: 23 * 60,
@@ -1376,30 +1433,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           nyeOpen: 5 * 60 + 30,
           nyeClose: 26 * 60,
           nyeLabel: '05:30 – 02:00',
-          freqNote: { en: 'Every 10–15 min', ml: '10–15 മിനിറ്റിലൊരിക്കൽ' }
+          freqNote: { en: 'Every 10–15 min', ml: '10–15 മിനിറ്റിലൊരിക്കൽ' },
+          advisoryNote: {
+            en: 'Dec 31: KSRTC/private shuttles connect BOT Bridge parking zones if diverted.',
+            ml: 'ഡിസം 31: BOT പാലം തിരിച്ചുവിടൽ ഉണ്ടായാൽ പാർക്കിംഗിൽ നിന്ന് KSRTC/സ്വകാര്യ ഷട്ടിൽ ബസുകൾ.'
+          }
         }
       ];
 
       const RESTRICTIONS_TIMELINE = [
         {
-          time: { en: '2:00 PM Daily (Peak Days)', ml: 'ഉച്ചയ്ക്ക് 2:00 (തിരക്കുള്ള ദിവസങ്ങൾ)' },
-          title: { en: 'Heavy Vehicle Ban', ml: 'ഭാരവാഹന നിരോധനം' },
-          desc: { en: 'No trucks or private buses past Thoppumpady Bridge', ml: 'തോപ്പുംപടി പാലം കടന്ന് ട്രക്കുകൾക്കും സ്വകാര്യ ബസുകൾക്കും വിലക്ക്' }
+          dotClass: 'bg-live',
+          time: { en: 'Until Dec 30', ml: 'ഡിസംബർ 30 വരെ' },
+          title: { en: 'No Continuous Restriction', ml: 'തുടർച്ചയായ ഗതാഗത നിയന്ത്രണമില്ല' },
+          desc: {
+            en: 'No continuous traffic restriction until Dec 30 — restrictions apply only if the ~20 designated parking centers fill up.',
+            ml: 'ഡിസംബർ 30 വരെ തുടർച്ചയായ നിയന്ത്രണമില്ല — ഏകദേശം 20 പാർക്കിംഗ് കേന്ദ്രങ്ങൾ നിറഞ്ഞാൽ മാത്രമേ നിയന്ത്രണം ഏർപ്പെടുത്തൂ.'
+          }
         },
         {
-          time: { en: '4:00 PM Daily', ml: 'വൈകിട്ട് 4:00 മുതൽ' },
-          title: { en: 'Beach Road Closure', ml: 'ബീച്ച് റോഡ് ഗതാഗത നിരോധനം' },
-          desc: { en: 'No-vehicle pedestrian zone from Calvathy to Veli Ground', ml: 'കൽവത്തി മുതൽ വെളി ഗ്രൗണ്ട് വരെ കാൽനട യാത്രക്കാർക്ക് മാത്രം' }
+          dotClass: 'bg-accent',
+          time: { en: 'Dec 31 Evening', ml: 'ഡിസംബർ 31 വൈകിട്ട്' },
+          title: { en: 'BOT Bridge Diversion (Outside 4-Wheelers)', ml: 'BOT പാലത്തിൽ തിരിച്ചുവിടൽ (നാലുചക്ര വാഹനങ്ങൾ)' },
+          desc: {
+            en: 'Outside 4-wheelers are diverted at BOT Bridge to parking zones, with KSRTC/private shuttle buses operating if needed. Local residents are exempt.',
+            ml: 'പുറത്തുനിന്നുള്ള നാലുചക്ര വാഹനങ്ങൾ BOT പാലത്തിൽ നിന്ന് പാർക്കിംഗ് മേഖലകളിലേക്ക് തിരിച്ചുവിടും; ആവശ്യമെങ്കിൽ KSRTC/സ്വകാര്യ ഷട്ടിൽ ബസുകൾ ഉണ്ടാകും. പ്രദേശവാസികൾക്ക് ഇളവുണ്ട്.'
+          }
         },
         {
-          time: { en: 'Dec 31, 6:00 PM – Jan 1, 2:00 AM', ml: 'ഡിസം 31, 6:00 PM – ജനു 1, 2:00 AM' },
-          title: { en: 'Pappanji Crowd Control', ml: 'പാപ്പാഞ്ഞി ജനത്തിരക്ക് നിയന്ത്രണം' },
-          desc: { en: 'Parade Ground perimeter strictly pedestrian-only. Use Water Metro.', ml: 'പരേഡ് ഗ്രൗണ്ട് പരിസരം കാൽനടക്കാർക്ക് മാത്രം. വാട്ടർ മെട്രോ ഉപയോഗിക്കുക.' }
+          dotClass: 'bg-danger',
+          time: { en: 'Dec 31 · 4:00 PM / 7:00 PM', ml: 'ഡിസം 31 · 4:00 PM / 7:00 PM' },
+          title: { en: 'Ro-Ro, Water Metro & Boat Jetty Cutoffs', ml: 'റോ-റോ, വാട്ടർ മെട്രോ & ജെട്ടി സമയപരിധി' },
+          desc: {
+            en: 'Ro-Ro vehicles into Fort Kochi close at 4:00 PM; passenger service until 7:00 PM. Water Metro & Fort Kochi/Mattancherry jetties stop at 7:00 PM (Mattancherry Jetty reopens at 12:00 AM midnight).',
+            ml: 'ഫോർട്ട് കൊച്ചിയിലേക്കുള്ള റോ-റോ വാഹനങ്ങൾ 4:00 PM-ന് നിർത്തും; യാത്രാ സർവീസ് 7:00 PM വരെ. വാട്ടർ മെട്രോയും ഫോർട്ട് കൊച്ചി/മട്ടാഞ്ചേരി ജെട്ടികളും 7:00 PM-ന് അടയ്ക്കും (മട്ടാഞ്ചേരി ജെട്ടി അർദ്ധരാത്രി 12:00-ന് വീണ്ടും തുറക്കും).'
+          }
         },
         {
+          dotClass: 'bg-accent',
+          time: { en: 'Dec 31 Night – Jan 1 · 2:00 AM / 4:00 AM', ml: 'ഡിസം 31 രാത്രി – ജനു 1 · 2:00 AM / 4:00 AM' },
+          title: { en: 'Return Trips & Extended Metro', ml: 'മടക്കയാത്ര & മെട്രോ അധിക സമയം' },
+          desc: {
+            en: 'Kochi Metro runs extended service until 2:00 AM. Return Ro-Ro trips OUT of Fort Kochi operate until 4:00 AM. Parade Ground perimeter is pedestrian-only during Pappanji.',
+            ml: 'കൊച്ചി മെട്രോ പുലർച്ചെ 2:00 വരെ സർവീസ് നടത്തും. ഫോർട്ട് കൊച്ചിയിൽ നിന്ന് പുറത്തേക്കുള്ള റോ-റോ പുലർച്ചെ 4:00 വരെ. പാപ്പാഞ്ഞി സമയത്ത് പരേഡ് ഗ്രൗണ്ട് പരിസരം കാൽനട മാത്രം.'
+          }
+        },
+        {
+          dotClass: 'bg-danger',
           time: { en: 'Jan 1, 1:00 PM', ml: 'ജനുവരി 1, ഉച്ചയ്ക്ക് 1:00' },
           title: { en: 'Carnival Rally Route', ml: 'കാർണിവൽ റാലി റൂട്ട്' },
-          desc: { en: 'Veli Ground to Parade Ground closed to all traffic', ml: 'വെളി ഗ്രൗണ്ട് മുതൽ പരേഡ് ഗ്രൗണ്ട് വരെ എല്ലാ വാഹനങ്ങൾക്കും വിലക്ക്' }
+          desc: { en: 'Veli Ground to Parade Ground closed to all traffic.', ml: 'വെളി ഗ്രൗണ്ട് മുതൽ പരേഡ് ഗ്രൗണ്ട് വരെ എല്ലാ വാഹനങ്ങൾക്കും വിലക്ക്.' }
         }
       ];
 
@@ -1766,6 +1849,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const descEl = document.getElementById('sheet-desc');
         const navLabelEl = document.getElementById('btn-navigate-label');
         const clearParkBtn = document.getElementById('btn-clear-parking');
+        const liveParkLink = document.getElementById('sheet-live-parking-link');
 
         if (landmark.isSavedCar) {
           badgeEl.textContent = t('savedCarBadge');
@@ -1774,6 +1858,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           descEl.textContent = landmark.desc;
           if (navLabelEl) navLabelEl.textContent = t('navToMyCar');
           if (clearParkBtn) clearParkBtn.hidden = false;
+          if (liveParkLink) liveParkLink.hidden = false;
         } else {
           const meta = CATEGORY_META[landmark.category];
           badgeEl.textContent = loc(meta.label);
@@ -1782,6 +1867,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           descEl.textContent = loc(landmark.desc);
           if (navLabelEl) navLabelEl.textContent = t('btnNavigate');
           if (clearParkBtn) clearParkBtn.hidden = true;
+          if (liveParkLink) liveParkLink.hidden = landmark.category !== 'parking';
         }
 
         // Sync distance with active OSRM road route when routing to this selected spot
@@ -2139,7 +2225,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const month = dateObj.getMonth();
         const day = dateObj.getDate();
         const hour = dateObj.getHours();
-        return (month === 11 && day === 31) || (month === 0 && day === 1 && hour < 3);
+        return (month === 11 && day === 31) || (month === 0 && day === 1 && hour < 4);
       }
 
       function isCarnivalPeakWeek(dateObj) {
@@ -2151,6 +2237,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function computeServiceStatus(service, now) {
         const nye = isNyeExtendedWindow(now);
         const carnival = isCarnivalPeakWeek(now);
+        const month = now.getMonth();
+        const day = now.getDate();
+        const hour = now.getHours();
 
         let openMin = service.regularOpen;
         let closeMin = service.regularClose;
@@ -2168,10 +2257,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           extTag = t('extCarnival');
         }
 
-        const currentMinRaw = now.getHours() * 60 + now.getMinutes();
-        const currentMin = (closeMin > 1440 && currentMinRaw < 240)
+        const currentMinRaw = hour * 60 + now.getMinutes();
+        const currentMin = (closeMin > 1440 && currentMinRaw < 300)
           ? currentMinRaw + 1440
           : currentMinRaw;
+
+        // Special Dec 31 / Jan 1 states from Official District Collector Advisory
+        if (nye && service.id === 'water-metro') {
+          if (month === 11 && day === 31 && currentMinRaw >= 19 * 60) {
+            return {
+              statusText: t('statusReopensMidnight'),
+              dotClass: 'bg-danger',
+              textClass: 'text-danger',
+              ariaLabel: 'Closed until midnight',
+              scheduleLabel,
+              extTag
+            };
+          }
+          if (month === 0 && day === 1 && hour < 4) {
+            return {
+              statusText: t('statusMattancherryOpen'),
+              dotClass: 'bg-live dot-pulse-live',
+              textClass: 'text-live',
+              ariaLabel: 'Mattancherry Jetty open',
+              scheduleLabel: 'Mattancherry 00:00+',
+              extTag
+            };
+          }
+        }
+
+        if (nye && service.id === 'roro-ferry' && currentMin >= 19 * 60 && currentMin < 28 * 60) {
+          const minsLeft = 28 * 60 - currentMin;
+          return {
+            statusText: minsLeft <= 45 ? `${t('statusClosing')} 04:00` : t('statusReturnOnly'),
+            dotClass: 'bg-accent',
+            textClass: 'text-accent',
+            ariaLabel: 'Return trips out only',
+            scheduleLabel,
+            extTag
+          };
+        }
 
         const isOpen = currentMin >= openMin && currentMin < closeMin;
         const minsLeft = closeMin - currentMin;
@@ -2227,27 +2352,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const extBadge = st.extTag
             ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-accent/15 text-accent border border-accent/30">${st.extTag}</span>`
             : '';
+          const advisoryHtml = svc.advisoryNote
+            ? `<p class="font-body text-[12px] leading-relaxed text-accent/90 mt-gutter-sm pt-gutter-sm border-t border-outline-variant/70 flex items-start gap-1.5">
+                 <span class="material-symbols-outlined text-[14px] text-accent shrink-0 mt-0.5" aria-hidden="true">info</span>
+                 <span>${loc(svc.advisoryNote)}</span>
+               </p>`
+            : '';
 
           return `
-            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-outline-variant/80 flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
-              <div class="flex items-center gap-gutter-lg min-w-0">
-                <span class="material-symbols-outlined text-headline-lg text-accent shrink-0" aria-hidden="true">${svc.icon}</span>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <h2 class="font-title text-title-md text-on-surface">${loc(svc.name)}</h2>
-                    ${extBadge}
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-xl rounded-md bg-surface-container border border-outline-variant hover:border-outline-variant/80 flex flex-col transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-lg min-w-0">
+                  <span class="material-symbols-outlined text-headline-lg text-accent shrink-0" aria-hidden="true">${svc.icon}</span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h2 class="font-title text-title-md text-on-surface">${loc(svc.name)}</h2>
+                      ${extBadge}
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5 truncate">${loc(svc.route)}</p>
+                    <p class="font-label text-[11px] text-on-surface-muted/80 mt-0.5">${loc(svc.freqNote)}</p>
                   </div>
-                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5 truncate">${loc(svc.route)}</p>
-                  <p class="font-label text-[11px] text-on-surface-muted/80 mt-0.5">${loc(svc.freqNote)}</p>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <div class="flex items-center gap-1.5">
+                    <span role="status" aria-label="${st.ariaLabel}" class="w-2 h-2 rounded-full ${st.dotClass}"></span>
+                    <span class="font-label text-label-sm font-medium ${st.textClass} text-right">${st.statusText}</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${st.scheduleLabel}</span>
                 </div>
               </div>
-              <div class="flex flex-col items-end gap-1 shrink-0">
-                <div class="flex items-center gap-1.5">
-                  <span role="status" aria-label="${st.ariaLabel}" class="w-2 h-2 rounded-full ${st.dotClass}"></span>
-                  <span class="font-label text-label-sm font-medium ${st.textClass} text-right">${st.statusText}</span>
-                </div>
-                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">${st.scheduleLabel}</span>
-              </div>
+              ${advisoryHtml}
             </article>
           `;
         }).join('');
@@ -2339,7 +2473,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!list) return;
         list.innerHTML = RESTRICTIONS_TIMELINE.map((item) => `
           <li class="pl-gutter-lg relative">
-            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-danger" aria-hidden="true"></span>
+            <span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full ${item.dotClass || 'bg-danger'}" aria-hidden="true"></span>
             <p class="font-label text-label-sm text-on-surface-muted tabular-nums">${loc(item.time)}</p>
             <p class="font-title text-title-md text-on-surface mt-gutter-xs">${loc(item.title)}</p>
             <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">${loc(item.desc)}</p>
