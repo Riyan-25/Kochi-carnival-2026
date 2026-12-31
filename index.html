@@ -221,12 +221,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     .leaflet-tile-pane {
-      filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) grayscale(35%);
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(100%) grayscale(35%);
       transition: filter 180ms ease-out;
     }
 
     #map.is-satellite .leaflet-tile-pane {
       filter: none;
+    }
+
+    .leaflet-satelliteLabelsPane-pane {
+      pointer-events: none;
     }
 
     .leaflet-control-attribution {
@@ -1880,18 +1884,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           attributionControl: true
         });
 
+        // Dedicated pane for satellite road/label overlays (above tilePane:200, below overlayPane:400)
+        const satelliteLabelsPane = map.createPane('satelliteLabelsPane');
+        satelliteLabelsPane.style.zIndex = '350';
+        satelliteLabelsPane.style.pointerEvents = 'none';
+
         // OpenStreetMap Free Tiles (dark-inverted via CSS on .leaflet-tile-pane)
         osmTileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors',
+          maxNativeZoom: 19,
           maxZoom: 19
         }).addTo(map);
 
-        // Esri World Imagery Satellite Layer (natural colors via #map.is-satellite CSS override)
-        satelliteTileLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        // Esri Hybrid Satellite Layer Group (imagery + transportation/road overlay + place/boundary labels)
+        const satelliteImageryLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
           attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
           maxNativeZoom: 18,
-          maxZoom: 19
+          maxZoom: 19,
+          zIndex: 1
         });
+        const satelliteTransportationLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
+          pane: 'satelliteLabelsPane',
+          maxNativeZoom: 18,
+          maxZoom: 19,
+          zIndex: 2
+        });
+        const satelliteLabelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+          pane: 'satelliteLabelsPane',
+          maxNativeZoom: 18,
+          maxZoom: 19,
+          zIndex: 3
+        });
+        satelliteTileLayer = L.layerGroup([
+          satelliteImageryLayer,
+          satelliteTransportationLayer,
+          satelliteLabelsLayer
+        ]);
 
         // Translucent Red No-Vehicle Zone Polygon
         noVehiclePolygon = L.polygon(NO_VEHICLE_ZONE_COORDS, {
