@@ -353,6 +353,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .splash-title-glow {
       text-shadow: 0 0 28px rgba(229, 169, 60, 0.38), 0 0 10px rgba(229, 169, 60, 0.2);
     }
+
+    /* Midnight New Year Celebration Modal */
+    #celebration-modal {
+      background: radial-gradient(circle at 50% 40%, rgba(229, 169, 60, 0.16) 0%, rgba(10, 10, 10, 0.82) 55%, rgba(10, 10, 10, 0.92) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 260ms ease-out;
+    }
+    #celebration-modal.is-closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #celebration-modal .celebration-card {
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 36px rgba(229, 169, 60, 0.18);
+      animation: celebrationPop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes celebrationPop {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Collapsible Safe Return Countdown chevron */
+    #btn-safe-return-toggle .sr-chevron {
+      transition: transform 180ms ease-out;
+    }
+    #btn-safe-return-toggle[aria-expanded="true"] .sr-chevron {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -585,6 +613,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </header>
 
+        <!-- Collapsible Safe Return Countdown Smart Timer -->
+        <article id="safe-return-card" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+          <button id="btn-safe-return-toggle" type="button" aria-expanded="true" aria-controls="safe-return-body" class="w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-2 text-left hover:bg-surface-elevated/60 transition-colors duration-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-full bg-accent/12 border border-accent/35 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">nights_stay</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface truncate" data-i18n="safeReturnTitle">Safe Return Countdown</p>
+                <p id="safe-return-summary" class="font-label text-[11px] text-accent tabular-nums truncate">--</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted sr-chevron shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="safe-return-body" class="border-t border-outline-variant/70 divide-y divide-outline-variant/60">
+            <!-- Kochi Metro -->
+            <div class="px-gutter-lg py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">train</span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface truncate" data-i18n="srMetroName">Kochi Metro</p>
+                  <p class="font-label text-[11px] text-on-surface-muted truncate" data-i18n="srMetroNote">Last train · 2:00 AM (Jan 1)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="sr-metro-dot" class="w-1.5 h-1.5 rounded-full bg-live shrink-0" aria-hidden="true"></span>
+                <span id="sr-metro-status" class="font-label text-[11.5px] font-medium text-on-surface tabular-nums whitespace-nowrap">--</span>
+              </div>
+            </div>
+
+            <!-- Mattancherry Jetty -->
+            <div class="px-gutter-lg py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">directions_boat</span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface truncate" data-i18n="srJettyName">Mattancherry Jetty</p>
+                  <p class="font-label text-[11px] text-on-surface-muted truncate" data-i18n="srJettyNote">Reopens · 12:00 AM (Jan 1)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="sr-jetty-dot" class="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                <span id="sr-jetty-status" class="font-label text-[11.5px] font-medium text-accent tabular-nums whitespace-nowrap">--</span>
+              </div>
+            </div>
+
+            <!-- Ro-Ro / Jankar (Outbound only) -->
+            <div class="px-gutter-lg py-2.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-accent shrink-0" aria-hidden="true">directions_car</span>
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface truncate" data-i18n="srRoroName">Ro-Ro / Jankar (Outbound)</p>
+                  <p class="font-label text-[11px] text-on-surface-muted truncate" data-i18n="srRoroNote">Runs until · 4:00 AM (Jan 1)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="sr-roro-dot" class="w-1.5 h-1.5 rounded-full bg-live shrink-0" aria-hidden="true"></span>
+                <span id="sr-roro-status" class="font-label text-[11.5px] font-medium text-on-surface tabular-nums whitespace-nowrap">--</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- Minimalist 4-Unit Pappanji Countdown Card -->
         <article id="transit-countdown-card" class="p-gutter-lg rounded-md bg-surface-container border border-accent/35 flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-2">
@@ -616,9 +707,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Zero State Celebration Banner -->
-          <div id="countdown-done" hidden class="bg-accent/10 border border-accent/40 rounded py-3 px-4 text-center">
-            <p class="font-headline text-headline-md text-accent" data-i18n="happyNewYear">Happy New Year 2027!</p>
-            <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-i18n="happyNewYearSub">Fort Kochi Carnival welcomes 2027</p>
+          <div id="countdown-done" hidden class="bg-accent/10 border border-accent/40 rounded py-3 px-4 text-center flex flex-col items-center gap-2">
+            <div>
+              <p class="font-headline text-headline-md text-accent" data-i18n="happyNewYear">Happy New Year 2027!</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-i18n="happyNewYearSub">Fort Kochi Carnival welcomes 2027</p>
+            </div>
+            <button id="btn-inline-replay-fireworks" type="button" class="px-3 py-1.5 rounded-full bg-accent/15 hover:bg-accent/25 border border-accent/45 text-accent font-label text-[12px] font-medium transition-colors duration-state-change">
+              <span data-i18n="btnReplayFireworks">Replay Fireworks 🎉</span>
+            </button>
           </div>
         </article>
 
@@ -885,9 +981,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
-  <!-- Leaflet & Routing Machine JS -->
+  <!-- Midnight Pappanji New Year 2027 Celebration Modal -->
+  <div id="celebration-modal" hidden role="dialog" aria-modal="true" aria-labelledby="celebration-title" aria-hidden="true" class="fixed inset-0 z-[2100] px-page-margin flex items-center justify-center">
+    <div class="celebration-card w-full max-w-sm p-gutter-xl rounded-lg bg-surface-container border border-accent/50 flex flex-col items-center text-center gap-gutter-lg relative overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-accent/12 to-transparent pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative w-14 h-14 rounded-full bg-accent/15 border border-accent/45 flex items-center justify-center shadow-[0_0_28px_rgba(229,169,60,0.3)]">
+        <span class="material-symbols-outlined text-[28px] text-accent ember-pulse" aria-hidden="true">local_fire_department</span>
+      </div>
+
+      <div class="relative flex flex-col gap-1.5">
+        <h2 id="celebration-title" class="font-headline text-headline-lg text-accent splash-title-glow" data-i18n="celebrationTitle">Happy New Year 2027! 🔥</h2>
+        <p class="font-body text-body-md text-on-surface-muted" data-i18n="celebrationSubtitle">Welcome to 2027 from Fort Kochi</p>
+      </div>
+
+      <div class="relative w-full flex flex-col gap-2.5 pt-1">
+        <button id="btn-replay-fireworks" type="button" class="w-full py-3 px-gutter-lg rounded bg-accent hover:bg-[#f0b74d] active:scale-[0.99] text-on-accent font-label text-label-lg font-semibold transition-all duration-state-change">
+          <span data-i18n="btnReplayFireworks">Replay Fireworks 🎉</span>
+        </button>
+        <button id="btn-close-celebration" type="button" class="w-full py-2.5 px-gutter-lg rounded bg-surface-elevated border border-outline-variant hover:border-accent/60 text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-i18n="btnCloseCelebration">Close / View Map</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet, Routing Machine & Canvas Confetti JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <script>
     (function () {
@@ -898,7 +1020,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
          ============================================================ */
       const FORT_KOCHI_CENTER = [9.9658, 76.2421];
       const PAPPANJI_TARGET_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+      const RETURN_CUTOFF_METRO_MS = new Date('2027-01-01T02:00:00+05:30').getTime();
+      const RETURN_REOPEN_JETTY_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+      const RETURN_CUTOFF_RORO_MS = new Date('2027-01-01T04:00:00+05:30').getTime();
+      const CELEBRATION_STORAGE_KEY = 'kc2026_newyear_celebrated';
       const LANG_STORAGE_KEY = 'kc2026_lang';
+      let celebrationAutoChecked = false;
+      let fireworksTimerIds = [];
 
       let currentLang = 'en';
       try {
@@ -1015,7 +1143,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           splashFeatCutoffs: 'Official Dec 31 Cut-offs',
           splashFeatParking: 'Save My Parking',
           splashCta: 'Enter Live Map →',
-          disclaimerNote: 'Based on Ernakulam District Collector & Kochi Police advisories (subject to live crowd control).'
+          disclaimerNote: 'Based on Ernakulam District Collector & Kochi Police advisories (subject to live crowd control).',
+          celebrationTitle: 'Happy New Year 2027! 🔥',
+          celebrationSubtitle: 'Welcome to 2027 from Fort Kochi',
+          btnReplayFireworks: 'Replay Fireworks 🎉',
+          btnCloseCelebration: 'Close / View Map',
+          safeReturnTitle: 'Safe Return Countdown',
+          srMetroName: 'Kochi Metro',
+          srMetroNote: 'Last train · 2:00 AM (Jan 1)',
+          srJettyName: 'Mattancherry Jetty',
+          srJettyNote: 'Reopens · 12:00 AM (Jan 1)',
+          srRoroName: 'Ro-Ro / Jankar (Outbound)',
+          srRoroNote: 'Runs until · 4:00 AM (Jan 1)',
+          srMetroShort: 'Metro',
+          srJettyShort: 'Jetty',
+          srRoroShort: 'Ro-Ro',
+          srClosesIn: 'Closes in {time}',
+          srOpensIn: 'Opens in {time}',
+          srClosed: 'Closed',
+          srOpenNow: 'Open now',
+          srAllClosed: 'All late-night services closed',
+          srSummaryPrefix: 'Next: {label} · {time}'
         },
         ml: {
           pageTitle: 'കൊച്ചി കാർണിവൽ 2026 — ലൈവ് യാത്ര & കമാൻഡ് സെന്റർ',
@@ -1125,7 +1273,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           splashFeatCutoffs: 'ഡിസം 31 ഔദ്യോഗിക സമയം',
           splashFeatParking: 'പാർക്കിംഗ് സേവ് ചെയ്യാം',
           splashCta: 'മാപ്പ് തുറക്കൂ →',
-          disclaimerNote: 'എറണാകുളം ജില്ലാ കളക്ടറുടെയും കൊച്ചി പോലീസിന്റെയും അറിയിപ്പുകൾ പ്രകാരം (തത്സമയ ജനത്തിരക്ക് നിയന്ത്രണങ്ങൾക്ക് വിധേയം).'
+          disclaimerNote: 'എറണാകുളം ജില്ലാ കളക്ടറുടെയും കൊച്ചി പോലീസിന്റെയും അറിയിപ്പുകൾ പ്രകാരം (തത്സമയ ജനത്തിരക്ക് നിയന്ത്രണങ്ങൾക്ക് വിധേയം).',
+          celebrationTitle: 'പുതുവത്സരാശംസകൾ 2027! 🔥',
+          celebrationSubtitle: 'ഫോർട്ട് കൊച്ചിയിൽ നിന്നുള്ള ന്യൂ ഇയർ ആശംസകൾ',
+          btnReplayFireworks: 'വീണ്ടും വെടിക്കെട്ട് 🎉',
+          btnCloseCelebration: 'അടയ്ക്കുക / മാപ്പ് കാണുക',
+          safeReturnTitle: 'സുരക്ഷിത മടക്ക സമയസൂചി',
+          srMetroName: 'കൊച്ചി മെട്രോ',
+          srMetroNote: 'അവസാന ട്രെയിൻ · പുലർച്ചെ 2:00',
+          srJettyName: 'മട്ടാഞ്ചേരി ജെട്ടി',
+          srJettyNote: 'വീണ്ടും തുറക്കുന്നത് · 12:00 AM',
+          srRoroName: 'റോ-റോ / ജങ്കാർ (മടക്കം മാത്രം)',
+          srRoroNote: 'സർവീസ് · പുലർച്ചെ 4:00 വരെ',
+          srMetroShort: 'മെട്രോ',
+          srJettyShort: 'ജെട്ടി',
+          srRoroShort: 'റോ-റോ',
+          srClosesIn: 'അടയ്ക്കാൻ {time}',
+          srOpensIn: 'തുറക്കാൻ {time}',
+          srClosed: 'അടച്ചു',
+          srOpenNow: 'തുറന്നിരിക്കുന്നു',
+          srAllClosed: 'രാത്രികാല സർവീസുകൾ അവസാനിച്ചു',
+          srSummaryPrefix: 'അടുത്തത്: {label} · {time}'
         }
       };
 
@@ -1729,10 +1897,208 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       /* ============================================================
-         3. PAPPANJI LIVE COUNTDOWN TIMER (Dec 31, 2026 Midnight IST)
+         3. PAPPANJI LIVE COUNTDOWN, FIREWORKS & SAFE RETURN TIMER
          ============================================================ */
+      function clearFireworksTimers() {
+        fireworksTimerIds.forEach((id) => clearTimeout(id));
+        fireworksTimerIds = [];
+      }
+
+      function launchFireworksBurst() {
+        if (typeof window.confetti !== 'function') return;
+        clearFireworksTimers();
+
+        const colors = ['#E5A93C', '#F5C96B', '#FFD700', '#FFFFFF', '#FFF3D1'];
+        const fire = (opts) => window.confetti(Object.assign({
+          colors,
+          zIndex: 2200,
+          disableForReducedMotion: true,
+          ticks: 220
+        }, opts));
+
+        // Center opening burst + dual side salvos
+        fire({ particleCount: 70, spread: 75, startVelocity: 42, origin: { x: 0.5, y: 0.45 } });
+        fire({ particleCount: 45, angle: 60, spread: 58, startVelocity: 48, origin: { x: 0.08, y: 0.65 } });
+        fire({ particleCount: 45, angle: 120, spread: 58, startVelocity: 48, origin: { x: 0.92, y: 0.65 } });
+
+        // Staggered aerial firework pops
+        const schedule = [
+          { delay: 420, x: 0.28, y: 0.32, count: 50, spread: 360, vel: 28, scalar: 0.95 },
+          { delay: 780, x: 0.72, y: 0.28, count: 55, spread: 360, vel: 30, scalar: 1.0 },
+          { delay: 1220, x: 0.5, y: 0.25, count: 65, spread: 360, vel: 32, scalar: 1.05 },
+          { delay: 1700, x: 0.22, y: 0.4, count: 40, spread: 360, vel: 24, scalar: 0.9 },
+          { delay: 2050, x: 0.78, y: 0.38, count: 40, spread: 360, vel: 24, scalar: 0.9 }
+        ];
+        schedule.forEach((b) => {
+          fireworksTimerIds.push(setTimeout(() => {
+            fire({
+              particleCount: b.count,
+              spread: b.spread,
+              startVelocity: b.vel,
+              scalar: b.scalar,
+              origin: { x: b.x, y: b.y },
+              gravity: 0.9
+            });
+          }, b.delay));
+        });
+      }
+
+      function showCelebrationModal() {
+        const modal = document.getElementById('celebration-modal');
+        if (!modal) return;
+        modal.classList.remove('is-closing');
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden', 'false');
+        launchFireworksBurst();
+      }
+
+      function closeCelebrationModal(goToMap = false) {
+        const modal = document.getElementById('celebration-modal');
+        if (!modal || modal.hidden) return;
+        modal.classList.add('is-closing');
+        modal.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          modal.hidden = true;
+          modal.classList.remove('is-closing');
+        }, 260);
+        if (goToMap) switchTab('map');
+      }
+
+      function maybeAutoTriggerCelebration() {
+        if (celebrationAutoChecked) return;
+        celebrationAutoChecked = true;
+        try {
+          if (sessionStorage.getItem(CELEBRATION_STORAGE_KEY) === '1') return;
+          sessionStorage.setItem(CELEBRATION_STORAGE_KEY, '1');
+        } catch (e) { /* sessionStorage unavailable */ }
+        showCelebrationModal();
+      }
+
+      function formatDurationCompact(ms) {
+        const u = t('shortUnits');
+        const totalSecs = Math.max(0, Math.floor(ms / 1000));
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+        if (days > 0) return `${days}${u.d} ${hours}${u.h} ${pad2(mins)}${u.m}`;
+        if (hours > 0) return `${hours}${u.h} ${pad2(mins)}${u.m} ${pad2(secs)}${u.s}`;
+        if (mins > 0) return `${mins}${u.m} ${pad2(secs)}${u.s}`;
+        return `${secs}${u.s}`;
+      }
+
+      function setSafeReturnRow(dotId, statusId, text, dotClass, textClass) {
+        const dot = document.getElementById(dotId);
+        const st = document.getElementById(statusId);
+        if (dot) dot.className = `w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`;
+        if (st) {
+          st.className = `font-label text-[11.5px] font-medium tabular-nums whitespace-nowrap ${textClass}`;
+          st.textContent = text;
+        }
+      }
+
+      function updateSafeReturnTimer(nowMs = Date.now()) {
+        const summaryEl = document.getElementById('safe-return-summary');
+        const metroDiff = RETURN_CUTOFF_METRO_MS - nowMs;
+        const jettyDiff = RETURN_REOPEN_JETTY_MS - nowMs;
+        const roroDiff = RETURN_CUTOFF_RORO_MS - nowMs;
+        const soonMs = 60 * 60 * 1000;
+
+        // 1. Kochi Metro (closes 2:00 AM Jan 1)
+        if (metroDiff > 0) {
+          const isSoon = metroDiff <= soonMs;
+          setSafeReturnRow(
+            'sr-metro-dot',
+            'sr-metro-status',
+            t('srClosesIn').replace('{time}', formatDurationCompact(metroDiff)),
+            isSoon ? 'bg-accent ember-pulse' : 'bg-live dot-pulse-live',
+            isSoon ? 'text-accent' : 'text-on-surface'
+          );
+        } else {
+          setSafeReturnRow('sr-metro-dot', 'sr-metro-status', t('srClosed'), 'bg-danger', 'text-danger');
+        }
+
+        // 2. Mattancherry Jetty (reopens 12:00 AM Jan 1)
+        if (jettyDiff > 0) {
+          setSafeReturnRow(
+            'sr-jetty-dot',
+            'sr-jetty-status',
+            t('srOpensIn').replace('{time}', formatDurationCompact(jettyDiff)),
+            'bg-accent ember-pulse',
+            'text-accent'
+          );
+        } else {
+          setSafeReturnRow('sr-jetty-dot', 'sr-jetty-status', t('srOpenNow'), 'bg-live dot-pulse-live', 'text-live');
+        }
+
+        // 3. Ro-Ro / Jankar Outbound (closes 4:00 AM Jan 1)
+        if (roroDiff > 0) {
+          const isSoon = roroDiff <= soonMs;
+          setSafeReturnRow(
+            'sr-roro-dot',
+            'sr-roro-status',
+            t('srClosesIn').replace('{time}', formatDurationCompact(roroDiff)),
+            isSoon ? 'bg-accent ember-pulse' : 'bg-live dot-pulse-live',
+            isSoon ? 'text-accent' : 'text-on-surface'
+          );
+        } else {
+          setSafeReturnRow('sr-roro-dot', 'sr-roro-status', t('srClosed'), 'bg-danger', 'text-danger');
+        }
+
+        // Compact header summary showing nearest upcoming milestone
+        if (summaryEl) {
+          const upcoming = [
+            { diff: jettyDiff, label: t('srJettyShort') },
+            { diff: metroDiff, label: t('srMetroShort') },
+            { diff: roroDiff, label: t('srRoroShort') }
+          ].filter((item) => item.diff > 0).sort((a, b) => a.diff - b.diff);
+
+          if (upcoming.length > 0) {
+            summaryEl.textContent = t('srSummaryPrefix')
+              .replace('{label}', upcoming[0].label)
+              .replace('{time}', formatDurationCompact(upcoming[0].diff));
+            summaryEl.className = 'font-label text-[11px] text-accent tabular-nums truncate';
+          } else {
+            summaryEl.textContent = t('srAllClosed');
+            summaryEl.className = 'font-label text-[11px] text-on-surface-muted truncate';
+          }
+        }
+      }
+
+      function initCelebrationAndSafeReturn() {
+        const modal = document.getElementById('celebration-modal');
+        const replayBtn = document.getElementById('btn-replay-fireworks');
+        const inlineReplayBtn = document.getElementById('btn-inline-replay-fireworks');
+        const closeBtn = document.getElementById('btn-close-celebration');
+        const srToggle = document.getElementById('btn-safe-return-toggle');
+        const srBody = document.getElementById('safe-return-body');
+
+        if (replayBtn) replayBtn.addEventListener('click', launchFireworksBurst);
+        if (inlineReplayBtn) inlineReplayBtn.addEventListener('click', launchFireworksBurst);
+        if (closeBtn) closeBtn.addEventListener('click', () => closeCelebrationModal(true));
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeCelebrationModal(false);
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal && !modal.hidden) {
+            closeCelebrationModal(false);
+          }
+        });
+
+        if (srToggle && srBody) {
+          srToggle.addEventListener('click', () => {
+            const expanded = srToggle.getAttribute('aria-expanded') === 'true';
+            srToggle.setAttribute('aria-expanded', String(!expanded));
+            srBody.hidden = expanded;
+          });
+        }
+      }
+
       function updateCountdown() {
-        const diff = PAPPANJI_TARGET_MS - Date.now();
+        const nowMs = Date.now();
+        const diff = PAPPANJI_TARGET_MS - nowMs;
         const mapDisp = document.getElementById('map-countdown-display');
         const splashDisp = document.getElementById('splash-countdown-display');
         const gridEl = document.getElementById('countdown-grid');
@@ -1742,11 +2108,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const mEl = document.getElementById('cd-mins');
         const sEl = document.getElementById('cd-secs');
 
+        updateSafeReturnTimer(nowMs);
+
         if (diff <= 0) {
           if (mapDisp) mapDisp.textContent = t('happyNewYear');
           if (splashDisp) splashDisp.textContent = t('happyNewYear');
           if (gridEl) gridEl.hidden = true;
           if (doneEl) doneEl.hidden = false;
+          maybeAutoTriggerCelebration();
           return;
         }
 
@@ -2865,6 +3234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         initLanguageToggles();
         initNavigation();
         initSplashOverlay();
+        initCelebrationAndSafeReturn();
 
         // Apply saved language (or default 'en') across all UI elements
         applyStaticTranslations();
